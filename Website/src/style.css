@@ -199,3 +199,6 @@ p.f{margin-bottom:8px;font-size:16px}.eye{color:var(--ink)!important;margin-top:
 .word{width:max-content;max-width:min(84vw,440px);white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
 @media(min-width:900px) and (min-aspect-ratio:5/4){.beside:has(.say) .foot{width:min(560px,40vw);max-width:none}.say textarea{height:190px}}
 @media(max-height:700px){.say textarea{height:104px}.word{-webkit-line-clamp:4}}
+/* the support note at night, and room for the words of the star on a short phone */
+.light:not(.day) .lend{background:#47347dd9;color:#fff3e4;box-shadow:inset 0 0 0 1.5px #b9a2ec66}.light:not(.day) .lend:hover{background:#574192}
+@media(max-height:700px) and (max-width:899px){.light .lines{font-size:16.5px;line-height:1.5;gap:2px}}
