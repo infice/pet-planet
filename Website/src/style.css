@@ -177,7 +177,7 @@ p.f{margin-bottom:8px;font-size:16px}
 @media(max-height:640px){.reel img{height:min(38vh,380px)}}
 /* the logo: first page, while loading, and on a friend's memorial page */
 .logo{display:block;height:clamp(96px,17vh,150px);aspect-ratio:995/1148;margin-bottom:6px;filter:drop-shadow(0 2px 12px #2a1e5473)}
-#mark{height:62px;margin-top:-6px;transition:filter .8s}body:has(#ui>section.light:last-child:not(.day)) #mark{filter:brightness(0) invert(1)}#mark[hidden],#back:not([hidden])+#mark{display:none}
+#mark{height:62px;margin-top:-6px;transition:filter .8s}body:has(#ui>section.light:last-child:not(.day)) #mark{filter:brightness(0) invert(1)}#mark[hidden]{display:none}/* on the way it stands beside the back button */#back:not([hidden])+#mark{margin-left:14px}@media(max-width:899px){#mark{height:50px;margin-top:-1px}#back:not([hidden])+#mark{height:44px;margin:1px 0 0 9px}body:has(#back:not([hidden])) #ui>.light .top{padding-top:10px}}
 @media(min-width:900px) and (min-aspect-ratio:5/4){.logo{height:min(26vh,210px);margin-bottom:12px}}
 /* while loading: the logo is clear glass and fills with twilight, stars twinkling in the water */
 .jar{position:relative;height:min(38vh,320px,82vw);aspect-ratio:995/1148}.jar img{position:absolute;left:-3.015%;top:-2.613%;width:106.03%;height:106.97%}
@@ -266,7 +266,7 @@ p.f{margin-bottom:8px;font-size:16px}
 @media(max-height:700px) and (max-width:899px){.light .yours{margin-top:0}.yours br{display:none}}
 /* the words from the star: the greeting is larger than the rest. A line breaks only between sentences where it can */
 .light .lines{gap:0;font-size:14px;line-height:1.55}.light .lines span{display:inline-block}.light .lines div:first-child{margin-bottom:4px;font-size:21px;line-height:1.5}
-@media(max-width:379px){.light .lines{margin-top:12px}}
+@media(max-width:899px){.light .lines{margin-top:12px}}
 /* the corner: the way to support, and under it whose site this is */
 .own{position:fixed;right:calc(22px + env(safe-area-inset-right));bottom:calc(9px + env(safe-area-inset-bottom));font:400 12px/1.5 var(--read);opacity:.85;pointer-events:none}.lamp{bottom:calc(20px + env(safe-area-inset-bottom))}
 @media(min-width:900px) and (min-aspect-ratio:5/4){.own{right:34px;bottom:16px;font-size:13px}.lamp{bottom:28px}}
