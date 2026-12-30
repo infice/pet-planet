@@ -267,3 +267,6 @@ p.f{margin-bottom:8px;font-size:16px}
 /* the words from the star: the greeting is larger than the rest. A line breaks only between sentences where it can */
 .light .lines{gap:0;font-size:14px;line-height:1.55}.light .lines span{display:inline-block}.light .lines div:first-child{margin-bottom:4px;font-size:21px;line-height:1.5}
 @media(max-width:379px){.light .lines{margin-top:12px}}
+/* the corner: the way to support, and under it whose site this is */
+.own{position:fixed;right:calc(22px + env(safe-area-inset-right));bottom:calc(9px + env(safe-area-inset-bottom));font:400 12px/1.5 var(--read);opacity:.85;pointer-events:none}.lamp{bottom:calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:900px) and (min-aspect-ratio:5/4){.own{right:34px;bottom:16px;font-size:13px}.lamp{bottom:28px}}
