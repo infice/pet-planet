@@ -61,8 +61,8 @@ label.f+input,label.f+textarea,label.f input,label.f textarea{margin-top:6px}
 .sheet .chips{justify-content:flex-start;gap:8px}.sheet .chips button{padding:6px;background:none}
 .sheet h2{margin:0;font:600 16px/1.4 var(--read)}
 /* words that turn into light */
-.word{position:fixed;left:50%;top:0;z-index:4;pointer-events:none;max-width:80vw;font:500 20px/1.6 var(--say);color:var(--honey);text-shadow:0 0 14px #ffe3a6,0 1px 10px #2a1e54bf;text-align:center}
-.say{position:relative;width:100%;display:flex;gap:8px;text-shadow:none}.say input{flex:1}
+.word{position:fixed;left:50%;top:0;z-index:4;pointer-events:none;max-width:80vw;font:500 20px/1.6 var(--say);color:var(--honey);text-shadow:0 0 3px #2a1e54e6,0 0 7px #2a1e54cc,0 1px 14px #2a1e54bf;text-align:center}
+.say{position:relative;width:100%;display:flex;gap:8px;text-shadow:none}
 .say button{flex:none;width:58px;border-radius:18px;background:var(--honey);display:grid;place-content:center}
 .icon svg,.say svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .say svg{width:24px;height:24px}
@@ -194,3 +194,8 @@ p.f{margin-bottom:8px;font-size:16px}.eye{color:var(--ink)!important;margin-top:
 @keyframes pop{from{opacity:0;translate:0 10px}}
 @media(min-width:900px) and (min-aspect-ratio:5/4){.close p{text-align:left!important}}
 @media(max-height:700px){.close .cats{max-width:290px;margin:auto;min-height:66px}.close p{margin-bottom:4px}}
+/* the box for last words: room for a letter, the send button in its corner */
+.say textarea{padding:14px 20px 16px;padding-right:76px;height:148px}.say button{position:absolute;right:11px;bottom:12px;width:52px;height:52px}
+.word{width:max-content;max-width:min(84vw,440px);white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+@media(min-width:900px) and (min-aspect-ratio:5/4){.beside:has(.say) .foot{width:min(560px,40vw);max-width:none}.say textarea{height:190px}}
+@media(max-height:700px){.say textarea{height:104px}.word{-webkit-line-clamp:4}}
