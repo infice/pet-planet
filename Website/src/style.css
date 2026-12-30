@@ -238,3 +238,5 @@ p.f{margin-bottom:8px;font-size:16px}
 .side footer{padding:8px 22px calc(20px + env(safe-area-inset-bottom))}.side footer .go{width:100%}
 @media(prefers-reduced-motion:reduce){.side[open],.side.out,.side::backdrop{animation:none}}
 .mid:has(>.photo),.mid:has(>.pick){padding-bottom:26px}
+/* the owner's close look at the memorial: on a wide screen the name goes in the open sky beside the frame */
+@media(min-width:900px) and (min-aspect-ratio:5/4){#ui>.low{align-items:flex-end;justify-content:center;padding:0 5vw 34vh 0}.low .top{width:21vw;margin:0}.low .foot{display:none}}
