@@ -7,5 +7,5 @@ export function pack(p){const o=[2,Math.max(0,PLACES.indexOf(p.place)),p.word=='
 export function unpack(t){try{if(!/^[\w-]{20,800}$/.test(t))return null;const b=Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt());if(b[0]!=1&&b[0]!=2)return null;let i=b[0]==1?13:7;
  const get=()=>{const e=i+1+b[i];if(!(e<=b.length))throw 0;let s='';for(i++;i<e;i++)s+=b[i]<128?String.fromCharCode(b[i]):b[i]<255?String.fromCharCode(b[i]-128+0xe00):String.fromCharCode(b[++i]<<8|b[++i]);return s};
  const wears=()=>{if(b[0]==1)return{base:hex(b.slice(4,7)),patch:hex(b.slice(7,10))};const coat=get(),n=b[i++];if(!(n<=12&&i+n*3<=b.length))throw 0;const tint=Array.from({length:n},(_,k)=>hex(b.slice(i+k*3,i+k*3+3)));i+=n*3;return{coat,tint}};      // 1 = links made before there were patterns
- return{place:PLACES[b[1]]||'meadow',word:b[2]?'RIP':'กลับดาวแล้ว',collar:b[3]?hex(b[0]==1?b.slice(10,13):b.slice(4,7)):'',...wears(),name:get(),years:get(),line:get()}}catch{return null}}
+ return{place:PLACES[b[1]]||'meadow',word:b[2]?'RIP':'ไปวิ่งเล่นบนดาวแล้ว',collar:b[3]?hex(b[0]==1?b.slice(10,13):b.slice(4,7)):'',...wears(),name:get(),years:get(),line:get()}}catch{return null}}
 export const link=p=>window.claude||/(^|\.)(claude\.ai|claudeusercontent\.com)$/.test(location.hostname)?'':location.origin+location.pathname+'#m='+pack(p);

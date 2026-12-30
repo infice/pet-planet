@@ -9,7 +9,7 @@ export const plain=id=>tintOf(kind(id));
 /** the coat to paint. Colours that do not belong to it are ignored */
 export function coatOf(id,tint){const c=kind(id);return c.id!=id||tint?.length!=c.on.length+1||!tint.every(isHex)?c:{...c,base:tint[0],on:c.on.map((o,i)=>[o[0],tint[i+1],...o.slice(2)])}}
 /** pets saved before there were patterns had two colours: chest and legs, then head, back and tail */
-export function mend(p){if(p&&!known(p.coat)&&isHex(p.base)&&isHex(p.patch)){p.coat=FIRST;p.tint=[p.base,p.patch]}if(p){delete p.base;delete p.patch;delete p.picks}return p}
+export function mend(p){if(p&&!known(p.coat)&&isHex(p.base)&&isHex(p.patch)){p.coat=FIRST;p.tint=[p.base,p.patch]}if(p){delete p.base;delete p.patch;delete p.picks;if(p.word&&p.word!='RIP')p.word='ไปวิ่งเล่นบนดาวแล้ว'}return p}
 // what an owner can recolour. Marks that share a colour change together
 const PART={light:'แก้มและอก',rosfill:'ในดอก',tortie:'กระ',cal_o:'แต้มอ่อน',cal_k:'แต้มเข้ม',points:'หน้า หู ขา หาง',van:'หัวและหาง',tux:'หน้า อก เท้า',mitts:'ถุงเท้า',locket:'แต้มที่อก'};
 export function parts(id){const c=kind(id),by=new Map;c.on.forEach((o,i)=>by.set(o[1],[...by.get(o[1])||[],i+1]));

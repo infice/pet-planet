@@ -217,8 +217,8 @@ p.f{margin-bottom:8px;font-size:16px}
 @media(max-height:640px) and (max-width:899px){#ui>section.form{padding-top:calc(var(--t) + 52px)}}
 /* where to look on the star: a bar at the bottom, apart from the things to do */
 .dock{display:flex;justify-content:center;gap:10px;margin-bottom:30px}.dock .quiet{margin:0;padding-inline:24px;text-shadow:none}.light.day .dock .quiet{background:#fffaf4d9}
-.glow{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(4px + env(safe-area-inset-bottom));min-height:44px;padding:8px 10px;border:0;background:none;color:inherit;font:400 15px/1.5 var(--read);text-shadow:inherit;cursor:pointer;pointer-events:auto}.glow:hover{text-decoration:underline;text-underline-offset:5px}
-@media(min-width:900px) and (min-aspect-ratio:5/4){.dock{position:fixed;bottom:30px;left:64%;transform:translateX(-50%);margin:0}.glow{right:24px;bottom:18px;font-size:16px}}
+.lamp{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(4px + env(safe-area-inset-bottom));min-height:44px;padding:8px 10px;border:0;background:none;color:inherit;font:400 15px/1.5 var(--read);text-shadow:inherit;cursor:pointer;pointer-events:auto}.lamp:hover{text-decoration:underline;text-underline-offset:5px}
+@media(min-width:900px) and (min-aspect-ratio:5/4){.dock{position:fixed;bottom:30px;left:64%;transform:translateX(-50%);margin:0}.lamp{right:24px;bottom:18px;font-size:16px}}
 /* the switch that lets people in */
 .switch{display:flex;align-items:center;gap:14px;width:100%;padding:10px 14px 11px 20px;border:3px solid #fff;border-radius:28px;background:#fffaf4d9;color:var(--ink);font:500 16px/1.4 var(--say);text-align:left;cursor:pointer;box-shadow:0 4px 0 #cdb1e4}.switch span{flex:1}.switch small{display:block;margin-top:1px;font:400 13.5px/1.45 var(--read);color:#6a5077}.switch i{flex:none;position:relative;width:58px;height:34px;border-radius:17px;background:#cbb8d6;box-shadow:inset 0 3px 0 #4a325826;transition:background .25s}.switch i::after{content:"";position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 3px #4a325859;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.switch[aria-checked=true] i{background:#8466b4}.switch[aria-checked=true] i::after{transform:translateX(24px)}.switch:disabled{opacity:.6}
 .line{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px}.line input{grid-column:1/-1}.swap{min-height:36px;padding:3px 14px 4px;border:2px solid #fff;border-radius:18px;background:#ffe6a8;color:var(--ink);font:500 14px/1.4 var(--say);cursor:pointer;box-shadow:0 3px 0 #e2a65c}.swap:active{transform:translateY(2px)}
@@ -240,3 +240,10 @@ p.f{margin-bottom:8px;font-size:16px}
 .mid:has(>.photo),.mid:has(>.pick){padding-bottom:26px}
 /* the owner's close look at the memorial: on a wide screen the name goes in the open sky beside the frame */
 @media(min-width:900px) and (min-aspect-ratio:5/4){#ui>.low{align-items:flex-end;justify-content:center;padding:0 5vw 34vh 0}.low .top{width:21vw;margin:0}.low .foot{display:none}}
+.starts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:-2px;text-shadow:none}.starts button{min-height:38px;padding:4px 13px 5px;border:2px solid #fff9;border-radius:19px;background:#fffaf4e0;color:var(--ink);font:400 14.5px/1.5 var(--read);cursor:pointer;box-shadow:0 3px 0 #221a4a40;pointer-events:auto}.starts button:active{transform:translateY(2px)}
+.yours{display:block;margin-top:8px}
+@media(max-width:599px){.starts{flex-wrap:nowrap;gap:5px}.starts button{padding:4px 10px 5px;font-size:13px;white-space:nowrap}}
+@media(max-width:899px) and (max-height:700px){.light:has(.starts) .sub br{display:none}.light:has(.starts) h1,.light:has(.close) h1{font-size:19px;line-height:1.45}.light:has(.starts) .sub,.light:has(.close) .sub{font-size:14px;line-height:1.5}.light:has(.close) h1 br,.light:has(.close) h1 wbr{display:none}}
+.nm{display:inline-block;max-width:100%;font-weight:inherit}
+.form:has(#mt) .mid{gap:10px}.form:has(#mt) textarea{min-height:72px;flex:0 1 auto}
+@media(max-height:700px){.form:has(#mt) textarea{height:84px}}
