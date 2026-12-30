@@ -166,14 +166,14 @@ p.f{margin-bottom:8px;font-size:16px}.eye{color:var(--ink)!important;margin-top:
 .none{color:var(--ink)}
 
 /* choosing the cat that looks like the pet */
-.coats .mid{gap:10px}.coats .mid>.all:first-child{margin-top:0}.near{display:grid;gap:16px;justify-items:center}.me{width:min(132px,20vh);aspect-ratio:1;object-fit:cover;border:7px solid var(--milk);border-radius:26px;box-shadow:0 6px 0 #d3b9e8,0 14px 22px #4a32583d;transform:rotate(-3deg)}
+.coats .mid{gap:10px}.me{width:min(132px,20vh);aspect-ratio:1;object-fit:cover;border:7px solid var(--milk);border-radius:26px;box-shadow:0 6px 0 #d3b9e8,0 14px 22px #4a32583d;transform:rotate(-3deg);margin:6px auto 0}
 .cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;width:100%;padding-bottom:6px}.all h2{margin:14px 0 10px;font:600 18px/1.4 var(--say)}
-.cats button,.cats span{position:relative;display:flex;flex-direction:column;align-items:center;padding:4px 4px 9px;border:3px solid #fff;border-radius:26px;background:radial-gradient(70% 40% at 50% 8%,#fff,#fff0),#fdf1f3;color:var(--ink);font:500 14px/1.35 var(--say);box-shadow:0 5px 0 #cdb1e4,0 12px 18px #4a32581f;transition:transform .22s cubic-bezier(.3,1.7,.5,1),box-shadow .16s,background .2s}
+.cats button{position:relative;display:flex;flex-direction:column;align-items:center;padding:4px 4px 9px;border:3px solid #fff;border-radius:26px;background:radial-gradient(70% 40% at 50% 8%,#fff,#fff0),#fdf1f3;color:var(--ink);font:500 14px/1.35 var(--say);box-shadow:0 5px 0 #cdb1e4,0 12px 18px #4a32581f;transition:transform .22s cubic-bezier(.3,1.7,.5,1),box-shadow .16s,background .2s}
 .cats i{width:100%;aspect-ratio:1;background:url(coats/thumbs.webp) 0 0/700% auto no-repeat}.cats button:active{transform:translateY(4px) scale(.98);box-shadow:0 1px 0 #cdb1e4}
 .cats button[aria-pressed=true]{background:radial-gradient(70% 40% at 50% 8%,#fff,#fff0),#ffe6a8;border-color:#fffbe8;box-shadow:0 5px 0 #e2a65c,0 12px 18px #4a32581f}
 .cats button::after{content:"";position:absolute;right:-7px;top:-12px;width:38px;height:38px;background:url(orn_daisy.webp) center/contain no-repeat;filter:drop-shadow(0 3px 3px #4a325840);transform:scale(0) rotate(-90deg);transition:transform .45s cubic-bezier(.3,1.8,.5,1)}.cats button[aria-pressed=true]::after{transform:none}
-.cats span{aspect-ratio:.82;animation:hush 1.5s ease-in-out infinite alternate}.cats span:nth-child(2){animation-delay:.25s}.cats span:nth-child(3){animation-delay:.5s}@keyframes hush{to{opacity:.45}}
-@media(min-width:900px){.coats .mid{max-width:760px}.near{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:34px}.me{width:210px}.all .cats{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@keyframes hush{to{opacity:.45}}
+@media(min-width:900px){.coats .mid{max-width:760px}.all .cats{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .coats h1{text-align:center}.sheet.tint{gap:16px;padding-top:26px}.tint .seg{gap:9px 7px}.tint .seg button{min-height:44px;padding:3px 14px 4px;font-size:15px}.tint .go{min-height:54px;padding-block:6px 8px}
 @media not all and (min-width:900px) and (min-aspect-ratio:5/4){.sheet.tint{gap:4px;padding:16px 0 16px;overflow:hidden}.tint .seg,.tint .chips{flex-wrap:nowrap;justify-content:flex-start;overflow:auto hidden;scrollbar-width:none;padding:10px 20px 12px}.tint :is(.seg,.chips) button{flex:none}.tint :is(.seg,.chips)>:first-child{margin-left:auto}.tint :is(.seg,.chips)>:last-child{margin-right:auto}.tint .go{width:auto;margin:0 18px}}
 @media(max-height:640px){.reel img{height:min(38vh,380px)}}
@@ -189,3 +189,8 @@ p.f{margin-bottom:8px;font-size:16px}.eye{color:var(--ink)!important;margin-top:
 @keyframes wave{to{transform:translateX(-33.333%)}}
 .stars{position:absolute;inset:0}.stars i{position:absolute;aspect-ratio:1;margin:0;translate:-50% -50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M0-12Q1.600-1.600 12 0 1.600 1.600 0 12-1.600 1.600-12 0-1.600-1.600 0-12z' fill='%23fffdf0'/%3E%3C/svg%3E") center/contain no-repeat;animation:twinkle 3.4s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:.12;transform:scale(.45)}45%{opacity:1;transform:scale(1) rotate(12deg)}60%{opacity:.75;transform:scale(.82) rotate(12deg)}}
+/* the next closest coats, under the buttons where the pet is met */
+.close{width:100%;margin-top:2px;pointer-events:auto}.close p{margin:0 0 7px;text-align:center}.close .cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;min-height:82px;padding:0 2px 5px}.close .cats button{padding:2px;border-radius:22px;font-size:0;animation:pop .5s both cubic-bezier(.3,1.5,.5,1)}.close .cats button:nth-child(2){animation-delay:.07s}.close .cats button:nth-child(3){animation-delay:.14s}.close .cats button:nth-child(4){animation-delay:.21s}.close .cats button::after{width:28px;height:28px;right:-6px;top:-9px}
+@keyframes pop{from{opacity:0;translate:0 10px}}
+@media(min-width:900px) and (min-aspect-ratio:5/4){.close p{text-align:left!important}}
+@media(max-height:700px){.close .cats{max-width:290px;margin:auto;min-height:66px}.close p{margin-bottom:4px}}
