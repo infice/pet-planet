@@ -1,5 +1,4 @@
 // The page about the site: soft 3D stars that gather into a number or a shape, and can be touched. Without WebGL the words still work.
-import*as T from'three';
 const $=q=>document.querySelector(q),tabs=[...document.querySelectorAll('[role=tab]')],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /** how many pets have been sent to their star. Fewer than 10, or not known: words in place of a number. ?n= tries one */
 const asked=new URLSearchParams(location.search).get('n'),sent=/^\d{1,6}$/.test(asked??'')?+asked:0,many=sent>=10;
@@ -11,7 +10,7 @@ tabs.forEach((t,i)=>{t.onclick=()=>pick(t.dataset.k);t.onkeydown=e=>{const d={Ar
 let ac,loud=true,last=0;const NOTES=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51];
 chime=(n,v=.05)=>{if(!loud||!navigator.userActivation?.hasBeenActive)return;ac??=new AudioContext;const t=ac.currentTime;if(t-last<.05&&last)return;last=t;for(const[m,g]of[[1,1],[2.76,.25]]){const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=NOTES[n%8]*m;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v*g,t+.01);a.gain.exponentialRampToValueAtTime(.0001,t+1.5/m);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+1.6)}};
 $('#sound').onclick=e=>{loud=!loud;e.currentTarget.ariaPressed=loud;e.currentTarget.ariaLabel=loud?'ปิดเสียง':'เปิดเสียง';chime(4)};
-try{
+try{const T=await import('three');
  const cv=$('#sky'),R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true}),S=new T.Scene,C=new T.PerspectiveCamera(30,1,.1,100);C.position.z=20;R.toneMapping=T.NoToneMapping;
  S.add(new T.HemisphereLight('#fff4e4','#b58ad6',2.1));const sun=new T.DirectionalLight('#fff0d0',1.9);sun.position.set(-4,7,9);S.add(sun);const rim=new T.DirectionalLight('#ff9ec4',1.3);rim.position.set(6,-3,-2);S.add(rim);
  /* one soft star: a ball pressed flat, its edge pulled into five round points */
