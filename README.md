@@ -14,7 +14,7 @@ node Website/build.js    # Website/dist holds the whole site as plain files
 ## Where things are
 
 - `Website/src` the pages, the 3D world and the sounds
-- `Website/src/about.html` the page search engines and AI assistants can read: what the site is, and pet loss. `robots.txt` and `sitemap.xml` are beside it
+- `Website/src/about.html` and `about.js` the page search engines and AI assistants can read: what the site is, and pet loss. `robots.txt` and `sitemap.xml` are beside it
 - `vercel.json` keeps memorial links (`?p=`) out of search results and names the one address of the first page
 - `Website/files.js` lists every file of the site and the folder it comes from
 - `Website/supabase/setup.sql` the database for memorial pages that owners open to visitors. Run it once in the project's SQL editor
