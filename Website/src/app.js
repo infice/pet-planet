@@ -136,15 +136,18 @@ async function show(k,{same}={}){if(busy||!PAGES[k])return;busy=true;const pg=PA
  const t=document.createElement('template');t.innerHTML=pg.html();const e=t.content.firstElementChild;if(pg.d&&k!='sit')e.classList.add('beside');ui.append(e);for(const b of $$('[data-to]',e))b.addEventListener('click',()=>show(b.dataset.to));
  back.hidden=!backTo(k);bar.classList.toggle('away',!!pg.bare||k=='sit'&&false);busy=false;pg.run?.(e,ok);here=e;await wait(same?0:moves?250:80);e.classList.add('in');veil.classList.remove('on');$('h1',e)?.focus({preventScroll:true})}
 let live=0,here;
-function fail(){veil.classList.remove('on');$('#load').classList.remove('off');$('#load p').textContent='โหลดภาพไม่สำเร็จ ลองเช็กอินเทอร์เน็ต แล้วเปิดหน้านี้อีกครั้งนะ';$('#load i').hidden=true}
+function fail(){veil.classList.remove('on');$('#load').classList.remove('off');$('#load p').className='';$('#load p').textContent='โหลดภาพไม่สำเร็จ ลองเช็กอินเทอร์เน็ต แล้วเปิดหน้านี้อีกครั้งนะ'}
+/** the water in the logo, 0..1. Between two loaded parts it keeps creeping up, slower and slower */
+const fill=(v,full)=>{const b=$('#load b');b.style.transition=`transform ${full?1:7}s cubic-bezier(${full?'.4,0,.3,1':'.12,.7,.2,1'})`;b.style.transform=`translateY(${100-100*v}%)`};fill(.2);
 const backTo=k=>typeof BACK[k]=='function'?BACK[k]():BACK[k];back.onclick=()=>{const b=backTo(now);b&&show(b)};
 const heard=v=>{$('#sound').ariaPressed=v;$('#sound').ariaLabel=v?'ปิดเสียง':'เปิดเสียง'};$('#sound').onclick=()=>{const v=sound.choose();heard(v);if(v)sound.bell(.3)};sound.atFirstTap(heard,'#sound');
 /** what is heard on a page. Pages without a scene keep what was there before */
 const listen=(k,d)=>{if(k=='sit')sound.place('quiet');else if(d=='star')sound.place(P.place||'meadow',{late:lit()});else if(d=='gate')sound.place('gate',{slow:5});else if(d)sound.place('room')};
 let visitor=unpack(location.hash.match(/^#m=(.+)/)?.[1]||''),gone=false;addEventListener('hashchange',()=>/^#[mp]=/.test(location.hash)&&location.reload());
 try{if(/^#p=/.test(location.hash)){const v=visiting&&net.online&&await net.visit(visiting),c=v&&unpack(v.card);if(c){visitor={...c,photo:v.photo,mem:v.mem};pictures=v.pictures}else gone=true}guest=gone||!!visitor;P=mend(visitor?{...FRESH(),...visitor}:{...FRESH(),...await load()});
- w=await world(stage,{progress:v=>$('#load b').style.width=v*100+'%',on(k,v){if(k=='bell')sound.bell(v);if(k=='heart')sound.heart();if(here&&PAGES[now]?.on?.[k])PAGES[now].on[k](here,v)}});
+ w=await world(stage,{progress:v=>v<1&&fill(v+.2),on(k,v){if(k=='bell')sound.bell(v);if(k=='heart')sound.heart();if(here&&PAGES[now]?.on?.[k])PAGES[now].on[k](here,v)}});
+ fill(1,true);const full=wait(1500);
  setInterval(()=>{if(now=='pet'||now=='visit')sound.purr(w.joy)},200);
  if(guest)spot=location.hash.slice(3,120);await bring();sync();if(P.photo)w.photo(P.photo).catch(()=>{});if(P.at||P.place)w.place(P.place).catch(()=>{});dress();
- const q=/^(localhost|127\.|192\.168\.)/.test(location.hostname)&&new URLSearchParams(location.search).get('s');window.W={w,show,get P(){return P},get now(){return now}};$('#load').classList.add('off');
+ const q=/^(localhost|127\.|192\.168\.)/.test(location.hostname)&&new URLSearchParams(location.search).get('s');window.W={w,show,get P(){return P},get now(){return now}};await full;$('#load').classList.add('off');
  new Image().src='coats/thumbs.webp';await show(gone?'gone':guest?'memorial':q&&PAGES[q]?q:P.kept?'visit':'welcome')}catch(e){console.error(e);fail()}

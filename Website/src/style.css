@@ -78,8 +78,7 @@ label.f+input,label.f+textarea,label.f input,label.f textarea{margin-top:6px}
 .icon{pointer-events:auto;width:48px;height:48px;border-radius:50%;display:grid;place-content:center}.icon svg{width:23px;height:23px}#sound{margin-left:auto}
 #sound .w,#sound[aria-pressed=true] .x{display:none}#sound[aria-pressed=true] .w{display:block}
 #bar.away{opacity:0;visibility:hidden}#bar{transition:opacity .8s,visibility .8s}
-#load{position:fixed;inset:auto 0 30%;text-align:center;color:var(--cream);font:500 19px/1.6 var(--say);transition:opacity .5s;pointer-events:none}#load.off{opacity:0}
-#load i{position:relative;display:block;width:190px;height:18px;margin:16px auto;padding:3px;border-radius:12px;background:#fff6ee;box-shadow:inset 0 3px 0 #e0cdea,0 4px 0 #34265f}#load b{position:relative;display:block;height:100%;width:8%;border-radius:9px;background:linear-gradient(#ffeebb,#ffd27d);transition:width .5s}#load b::after{content:"";position:absolute;right:-16px;top:-11px;width:34px;height:34px;background:url(orn_daisy.webp) center/contain no-repeat}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:0 28px;text-align:center;color:var(--cream);font:500 19px/1.6 var(--say);transition:opacity .5s;pointer-events:none}#load.off{opacity:0}
 .mid>*,.sheet>*{flex-shrink:0}.mid,.sheet{scrollbar-width:thin;scrollbar-color:#5b3f7866 #0000}
 /* the star by day: dark words on a light sky */
 .day{color:var(--ink);text-shadow:0 0 14px #fff0f4,0 0 5px #fff0f4b3}.day .foot::before{background:linear-gradient(#fbe3e600,#fbe3e6cc)}.light.day button:focus-visible{outline-color:var(--plum)}
@@ -180,6 +179,13 @@ p.f{margin-bottom:8px;font-size:16px}.eye{color:var(--ink)!important;margin-top:
 @media(max-height:640px){.reel img{height:min(38vh,380px)}}
 /* the logo: first page, while loading, and on a friend's memorial page */
 .logo{display:block;height:clamp(96px,17vh,150px);aspect-ratio:995/1148;margin-bottom:6px;filter:drop-shadow(0 2px 12px #2a1e5473)}
-#load img{display:block;height:min(24vh,190px);margin:0 auto 22px}
 #mark{height:62px;margin-top:-6px;transition:filter .8s}body:has(#ui>section.light:last-child:not(.day)) #mark{filter:brightness(0) invert(1)}#mark[hidden],#back:not([hidden])+#mark{display:none}
 @media(min-width:900px) and (min-aspect-ratio:5/4){.logo{height:min(26vh,210px);margin-bottom:12px}}
+/* while loading: the logo is clear glass and fills with twilight, stars twinkling in the water */
+.jar{position:relative;height:min(38vh,320px,82vw);aspect-ratio:995/1148}.jar img{position:absolute;left:-3.015%;top:-2.613%;width:106.03%;height:106.97%}
+.jar .in{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#ffffff3d,#ffffff24);-webkit-mask:url(logo_white.svg) center/100% 100% no-repeat;mask:url(logo_white.svg) center/100% 100% no-repeat}
+.jar b{position:absolute;inset:0;transform:translateY(100%);background:linear-gradient(#8d86f2,#b184ee 26%,#ec8fcb 54%,#ff9f9d 76%,#ffc98a);will-change:transform}
+.jar u{position:absolute;left:0;bottom:calc(100% - 1px);width:300%;height:6%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath d='M0 12C34 -4 66 -4 100 12S166 28 200 12V24H0z' fill='%238d86f2' fill-opacity='1'/%3E%3C/svg%3E") 0 0/33.333% 100%;animation:wave 2.6s linear infinite}.jar u:first-child{height:8%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath d='M0 12C34 -4 66 -4 100 12S166 28 200 12V24H0z' fill='%23d9d2ff' fill-opacity='0.75'/%3E%3C/svg%3E");animation:wave 4.1s linear infinite reverse}
+@keyframes wave{to{transform:translateX(-33.333%)}}
+.stars{position:absolute;inset:0}.stars i{position:absolute;aspect-ratio:1;margin:0;translate:-50% -50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M0-12Q1.600-1.600 12 0 1.600 1.600 0 12-1.600 1.600-12 0-1.600-1.600 0-12z' fill='%23fffdf0'/%3E%3C/svg%3E") center/contain no-repeat;animation:twinkle 3.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.12;transform:scale(.45)}45%{opacity:1;transform:scale(1) rotate(12deg)}60%{opacity:.75;transform:scale(.82) rotate(12deg)}}
