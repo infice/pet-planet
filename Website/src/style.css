@@ -264,7 +264,6 @@ p.f{margin-bottom:8px;font-size:16px}
 .ring:has(~.ring.lit) span,.ring.lit~.ring span{opacity:0}
 .ring.up span{top:auto;bottom:46px}
 @media(max-height:700px) and (max-width:899px){.light .yours{margin-top:0}.yours br{display:none}}
-/* the words from the star: the two that greet are a little larger than the rest */
-.light .lines{gap:0;font-size:16px;line-height:1.5}.light .lines span:nth-child(-n+2){font-size:19px}.light .lines span:nth-child(2){margin-bottom:6px}
-@media(max-height:700px) and (max-width:899px){.light .lines{font-size:15px;line-height:1.45}.light .lines span:nth-child(-n+2){font-size:17px}.light .lines span:nth-child(2){margin-bottom:3px}}
-@media(min-width:900px) and (min-aspect-ratio:5/4){.light .lines{font-size:17px}.light .lines span:nth-child(-n+2){font-size:21px}}
+/* the words from the star: the greeting is larger than the rest. A line breaks only between sentences where it can */
+.light .lines{gap:0;font-size:14px;line-height:1.55}.light .lines span{display:inline-block}.light .lines div:first-child{margin-bottom:4px;font-size:21px;line-height:1.5}
+@media(max-width:379px){.light .lines{margin-top:12px}}
