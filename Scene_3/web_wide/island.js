@@ -1,7 +1,7 @@
 // The four star islands, used by Scene 3 and as the end of the stairs in Scene 2.
 // const isle=await islands();scene.add(isle.group);await isle.show('meadow');isle.update(seconds,mood 0 night..1 morning,camera)
 // only:true leaves out sky, stars, moon, birds and clouds, for a scene that has its own
-import*as T from'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';import{aliveIsland,breathe}from'./alive.js';import{offerings,arrange}from'./offerings.js';
+import*as T from'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';import{aliveIsland,breathe}from'./alive.js';import{offerings,arrange,BOOK}from'./offerings.js';
 export const NAMES={meadow:'ทุ่งหญ้า',window:'หน้าต่าง',sea:'ทะเล',blanket:'ผ้าห่ม'};
 export async function islands({only=false}={}){
 const L=new GLTFLoader(),TL=new T.TextureLoader(),U={value:0},TI={value:0},group=new T.Group();const tex=u=>TL.loadAsync(u).then(t=>(t.flipY=false,t.colorSpace=T.SRGBColorSpace,t.anisotropy=8,t));
@@ -31,8 +31,10 @@ const blank=()=>{const k=document.createElement('canvas');k.width=308;k.height=4
 const arch=(g,m)=>{const r=308-m;g.beginPath();g.moveTo(m,800-m);g.lineTo(m,308);g.arc(308,308,r,Math.PI,0);g.lineTo(616-m,800-m);g.closePath()};
 const picture=i=>{const k=document.createElement('canvas');k.width=616;k.height=800;const g=k.getContext('2d'),m=30,W=616-2*m,H=800-2*m,z=Math.max(W/i.width,H/i.height),w=W/z,h=H/z;g.fillStyle='#fffaf1';g.fillRect(0,0,616,800);g.save();arch(g,m);g.clip();g.imageSmoothingQuality='high';g.drawImage(i,(i.width-w)/2,(i.height-h)*.4,w,h,m,m,W,H);g.shadowColor='#4a305a88';g.shadowBlur=16;g.shadowOffsetY=4;g.strokeStyle='#fffaf1';g.lineWidth=6;arch(g,m-3);g.stroke();g.restore();
  const t=new T.CanvasTexture(k);t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;pm.map?.dispose();pm.map=t;pm.needsUpdate=true};picture(blank());
-const lay=()=>{const a=arrange(left,{hard:cur=='window'||cur=='blanket'});rest=a.rest;gifts.set(a.items);return rest};const moss=base.scene.getObjectByName('Island_Moss'),got={};
-return{group,get cur(){return cur},get rest(){return rest},gifts(l){left=l;return lay()},async photo(u){if(!u)return picture(blank());const i=new Image;i.src=u;await i.decode();picture(i)},
+let book=null;const lay=()=>{const a=arrange(left,{hard:cur=='window'||cur=='blanket',book:!!book});rest=a.rest;gifts.set(a.items);return rest};const moss=base.scene.getObjectByName('Island_Moss'),got={};
+return{group,get cur(){return cur},get book(){return book},
+ /** the memory book (Offerings/web/book.js) in its place right in front of the memorial; the gifts make room. Call book.update(dt,camera,mood) yourself */
+ addBook(b){book=b;group.add(b.group);b.put(...BOOK);lay();return b},get rest(){return rest},gifts(l){left=l;return lay()},async photo(u){if(!u)return picture(blank());const i=new Image;i.src=u;await i.decode();picture(i)},
  async show(k){cur=k;got[k]??=Promise.all([L.loadAsync(k+'.glb'),tex(k+'_night.webp')]).then(([g,t])=>(nightTex[k]=t,group.add(prep(g.scene,k)),g.scene));await got[k];for(const j in got)got[j].then(o=>o.visible=j==cur);moss.visible=cur!='meadow';lay();return got[k]},
  update(t,m,c){TI.value=t;U.value=m;gifts.update(t,m);pm.color.setRGB(.82+.18*m,.76+.24*m,.90+.10*m);live.base?.(t,m);live[cur]?.(t,m);for(const[k,a,b]of fade){k.opacity=a+(b-a)*m;if(k.name=='Glow')k.opacity*=1+.16*breathe(t,a*3);if(k.name=='Sunbeam')k.opacity*=1+.14*breathe(t*.6,2);k.visible=k.opacity>.01}for(const[k,p]of tw)k.opacity*=.6+.4*Math.sin(t*1.1+p);
  for(const[k,a,b]of tints)k.color.setRGB(a[0]+(b[0]-a[0])*m,a[1]+(b[1]-a[1])*m,a[2]+(b[2]-a[2])*m);for(const[e,a,p,z]of sway){e.rotation.x=z.x+.03*a*Math.sin(t*1.5+p);e.rotation.z=z.z+.05*a*Math.sin(t*2.1+p)}

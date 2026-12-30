@@ -32,9 +32,11 @@ const SPOT={
  flower:[[112,16,0,1,.35],[113,25,0,-1,-.3],[111,33,0,1,.15],[114,41,0,-1,-.45],[77,38,0,1,.5],[113,50,0,1,.4],[150,48,0,-1,-.5],[112,60,0,-1,-.1]],
  card:[[114,2.4,1],[99,-.6,1],[129,-.6,1]]},HI=[.028,.073,.118];
 const CLASS=k=>/^Candle/.test(k)?'candle':/^Bouquet/.test(k)?'bouquet':/^Daisy/.test(k)?'flower':'card',SIZE={candle:.72,bouquet:.86,flower:.98,card:.66};
+/** where the memory book stands: x, z in metres, turn. With it there (book:true) the gifts on the right move over */
+export const BOOK=[1.455,.33,-.16];const ASIDE={candle:{3:[72,12,0],7:[83,46,0]},bouquet:{1:[121,31,0,-1,-.42],3:[120,54,0,-1,-.3]},flower:{1:[107,24,0,1,-.3],3:[108,43,0,1,-.45],6:[99,61,0,1,-.5],7:[112,61,0,-1,-.1]}};
 /** things people left (oldest first) -> places for o.set(); hard: a wooden floor instead of grass or sand. The newest ones are shown; rest = how many did not fit */
-export function arrange(list,{hard=false}={}){const by={},out=[];let rest=0;for(const o of list)(by[CLASS(o.kind)]??=[]).push(o);
- for(const c in by){const S=SPOT[c],all=by[c],L=all.slice(-S.length);rest+=all.length-L.length;L.forEach((o,i)=>{const[x,z,h,roll=0,turn=0]=S[i],k=SIZE[c]*(.95+.1*((i*.37)%1)),e={...o,at:[x*.01,HI[h],z*.01],size:k,turn:turn+(c=='card'?(x-114)*.022+.10:((i*.73)%1-.5)*.3),roll:0};
+export function arrange(list,{hard=false,book=false}={}){const by={},out=[];let rest=0;for(const o of list)(by[CLASS(o.kind)]??=[]).push(o);
+ for(const c in by){const S=SPOT[c],all=by[c],L=all.slice(-S.length);rest+=all.length-L.length;L.forEach((o,i)=>{const[x,z,h,roll=0,turn=0]=book&&ASIDE[c]?.[i]||S[i],k=SIZE[c]*(.95+.1*((i*.37)%1)),e={...o,at:[x*.01,HI[h],z*.01],size:k,turn:turn+(c=='card'?(x-114)*.022+.10:((i*.73)%1-.5)*.3),roll:0};
   const lay=(r,up,half,lean)=>{e.roll=roll*r;e.lean=lean;e.at[1]+=up;e.at[0]+=roll*half*Math.cos(e.turn);e.at[2]-=roll*half*Math.sin(e.turn)};
   if(c=='bouquet')lay(1.25,.030*k,.13*k,-.45);if(c=='card')e.lean=-.88;
   if(c=='flower'){e.size*=.95+.2*((i*.61)%1);lay(1.36,hard?.010:.016,.07,-.75)}
