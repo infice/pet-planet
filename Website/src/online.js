@@ -1,5 +1,5 @@
 // Memorial pages that other people can open. Only a page the owner opens is sent here (Supabase, set up by supabase/setup.sql); all else stays in store.js.
-const URL='https://ypnzorgvjallbmrxbeol.supabase.co',KEY='';      // KEY = the project's publishable key, made to be public. Empty: nothing is online and links carry the page inside them
+const URL='https://ypnzorgvjallbmrxbeol.supabase.co',KEY='sb_publishable_dR9eCfDuaBnrPjl_uziVtQ_Puq79Wur';      // KEY = the project's publishable key, made to be public. Empty: nothing is online and links carry the page inside them
 const at=/^(localhost|127\.)/.test(location.hostname)&&new URLSearchParams(location.search).get('db'),base=at?'http://localhost:'+(+at):URL,key=at?'local':KEY;      // ?db=8140 tries a database on this computer
 export const online=!!key&&!window.claude&&!/(^|\.)(claude\.ai|claudeusercontent\.com)$/.test(location.hostname);
 async function call(f,a){const c=new AbortController,t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(`${base}/rest/v1/rpc/sn_${f}`,{method:'POST',headers:{apikey:key,'content-type':'application/json'},body:JSON.stringify(a),signal:c.signal});if(!r.ok)throw Error(`${f} ${r.status} ${(await r.text()).slice(0,200)}`);const s=await r.text();return s?JSON.parse(s):null}finally{clearTimeout(t)}}
