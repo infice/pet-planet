@@ -1,0 +1,11 @@
+// What a pet's memorial says, packed into a short text. It is kept online for pages opened to visitors (online.js). Without that, the link itself carries it after the #m=, and the picture stays with the owner.
+// pack(P) -> text for the link   unpack(text) -> the same fields, or null   link(P) -> whole address, '' where the site has no address of its own
+const PLACES=['meadow','window','sea','blanket'],rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hex=b=>'#'+[...b].map(v=>v.toString(16).padStart(2,'0')).join('');
+// Thai letters take one byte instead of three, which keeps the link short
+const put=(o,t)=>{const s=[];for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);if(c<128)s.push(c);else if(c>0xe00&&c<0xe5c)s.push(c-0xe00+128);else s.push(255,c>>8,c&255)}o.push(s.length,...s)};
+export function pack(p){const o=[2,Math.max(0,PLACES.indexOf(p.place)),p.word=='RIP'?1:0,p.collar?1:0,...rgb(p.collar||'#000000')],t=p.tint||[];put(o,p.coat||'');o.push(t.length,...t.flatMap(rgb));put(o,(p.name||'').slice(0,24));put(o,(p.years||'').slice(0,40));put(o,(p.line||'').slice(0,80));return btoa(String.fromCharCode(...o)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+export function unpack(t){try{if(!/^[\w-]{20,800}$/.test(t))return null;const b=Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt());if(b[0]!=1&&b[0]!=2)return null;let i=b[0]==1?13:7;
+ const get=()=>{const e=i+1+b[i];if(!(e<=b.length))throw 0;let s='';for(i++;i<e;i++)s+=b[i]<128?String.fromCharCode(b[i]):b[i]<255?String.fromCharCode(b[i]-128+0xe00):String.fromCharCode(b[++i]<<8|b[++i]);return s};
+ const wears=()=>{if(b[0]==1)return{base:hex(b.slice(4,7)),patch:hex(b.slice(7,10))};const coat=get(),n=b[i++];if(!(n<=12&&i+n*3<=b.length))throw 0;const tint=Array.from({length:n},(_,k)=>hex(b.slice(i+k*3,i+k*3+3)));i+=n*3;return{coat,tint}};      // 1 = links made before there were patterns
+ return{place:PLACES[b[1]]||'meadow',word:b[2]?'RIP':'กลับดาวแล้ว',collar:b[3]?hex(b[0]==1?b.slice(10,13):b.slice(4,7)):'',...wears(),name:get(),years:get(),line:get()}}catch{return null}}
+export const link=p=>window.claude||/(^|\.)(claude\.ai|claudeusercontent\.com)$/.test(location.hostname)?'':location.origin+location.pathname+'#m='+pack(p);

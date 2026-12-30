@@ -1,0 +1,26 @@
+# ส่งน้องกลับดาว
+
+เว็บ 3D ภาษาไทย สำหรับเจ้าของที่อยากลูบหัว กอด และส่งน้องกลับดาวของเขา
+
+A quiet 3D website for saying goodbye to a pet. Plain ES modules with three.js, no framework.
+
+## Run it
+
+```
+node Website/serve.js    # http://localhost:8130
+node Website/build.js    # Website/dist holds the whole site as plain files
+```
+
+## Where things are
+
+- `Website/src` the pages, the 3D world and the sounds
+- `Website/files.js` lists every file of the site and the folder it comes from
+- `Website/supabase/setup.sql` the database for memorial pages that owners open to visitors. Run it once in the project's SQL editor
+- `Cat_1_v5/web`, `Scene_*/`, `Offerings/web` the cat, the scenes and the flowers and candles, as the site loads them
+
+What an owner writes stays in their browser. A memorial page goes online only when they open it to visitors, and only with the memories they chose to show.
+
+## Made with
+
+- Fur shader adapted from `fur.js` in [maew-yipeng](https://github.com/phoneBooth-project/maew-yipeng) (MIT, notice in `Cat_1_v5/web/catfur.js`)
+- [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) (MIT) and the TinyCLIP image encoder (MIT), which guess the coat on the visitor's own device

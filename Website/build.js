@@ -1,0 +1,2 @@
+// node build.js  ->  dist/ holds the whole site as plain files, ready for any web host
+const f=require('fs'),p=require('path'),F=require('./files.js'),d=p.join(__dirname,'dist');f.mkdirSync(d,{recursive:true});let t=0;for(const n in F){f.mkdirSync(p.dirname(p.join(d,n)),{recursive:true});f.copyFileSync(F[n],p.join(d,n));t+=f.statSync(F[n]).size}console.log(Object.keys(F).length+' files, '+(t/1048576).toFixed(1)+' MB');

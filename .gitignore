@@ -1,0 +1,7 @@
+# Only the website and the files it loads belong in this repository. Everything else in this folder stays on the computer.
+/*
+!/.gitignore
+!/README.md
+!/Website/
+/Website/dist/
+/Website/round_*/
