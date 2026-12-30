@@ -30,7 +30,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,
 .fade{transition:opacity .8s}.fade.off{opacity:0;visibility:hidden;transition:opacity .8s,visibility 0s .8s}
 /* telling the story */
 .form{justify-content:flex-start!important;gap:22px;text-align:left!important}
-.mid{flex:1 1 0;min-height:0;width:calc(100% + 48px);max-width:468px;overflow:hidden auto;pointer-events:auto;display:flex;flex-direction:column;gap:14px;padding:4px 24px 10px;margin:-4px -24px}
+.mid{flex:1 1 0;min-height:0;width:calc(100% + 48px);max-width:468px;overflow:hidden auto;pointer-events:auto;display:flex;flex-direction:column;gap:14px;padding:12px 24px 10px;margin:-12px -24px 0}
 .mid>:first-child{margin-top:auto}.mid>:last-child{margin-bottom:auto}
 label.f{display:block;font-size:16px}
 input[type=text],textarea{display:block;width:100%;border:3px solid #fff;border-radius:24px;padding:14px 20px;background:#fffaf4;color:var(--ink);font:17px/1.6 var(--read);resize:none;box-shadow:inset 0 5px 0 #f0e2f2,0 5px 0 #c9aee3,0 12px 20px #4a32581f}
@@ -79,14 +79,12 @@ label.f+input,label.f+textarea,label.f input,label.f textarea{margin-top:6px}
 #sound .w,#sound[aria-pressed=true] .x{display:none}#sound[aria-pressed=true] .w{display:block}
 #bar.away{opacity:0;visibility:hidden}#bar{transition:opacity .8s,visibility .8s}
 #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:0 28px;text-align:center;color:var(--cream);font:500 19px/1.6 var(--say);transition:opacity .5s;pointer-events:none}#load.off{opacity:0}
-.mid>*,.sheet>*{flex-shrink:0}.mid,.sheet{scrollbar-width:thin;scrollbar-color:#5b3f7866 #0000}
+.mid>*,.sheet>*{flex-shrink:0}.mid,.sheet,textarea{scrollbar-width:none}.mid::-webkit-scrollbar,.sheet::-webkit-scrollbar,textarea::-webkit-scrollbar{display:none}
 /* the star by day: dark words on a light sky */
 .day{color:var(--ink);text-shadow:0 0 14px #fff0f4,0 0 5px #fff0f4b3}.day .foot::before{background:linear-gradient(#fbe3e600,#fbe3e6cc)}.light.day button:focus-visible{outline-color:var(--plum)}
 .late>*{animation:late 1.2s 2.6s both}@keyframes late{from{opacity:0}}
 /* a wide screen: words on the left, the cat on the right */
 @media(min-width:900px) and (min-aspect-ratio:5/4){
-.keepsake .mid{max-width:800px;display:grid;grid-template-columns:auto minmax(0,1fr);align-content:safe center;align-items:center;gap:12px 48px}.keepsake .mid>*{margin-block:0}
-.keepsake .shot{grid-area:1/1/5/2;max-height:min(66vh,620px)}.keepsake .seg{justify-content:flex-start}
 #ui>.beside{align-items:flex-start;justify-content:center;gap:30px;padding:70px 0 30px 7vw;text-align:left}.beside .top,.beside .foot{width:min(400px,32vw);margin:0}.beside .top,.beside .foot,.beside .pair{align-items:flex-start;justify-content:flex-start;justify-items:start}
 .beside::before{content:"";position:fixed;z-index:-1;inset:0 auto 0 0;width:58vw;background:linear-gradient(90deg,#33286bb8,#33286b80 45%,#33286b00);pointer-events:none}.beside .foot::before{display:none}.beside.day::before{background:linear-gradient(90deg,#fbe6eab8,#fbe6ea00)}
 .beside .panel{margin-top:16px}.beside .sheet{max-height:calc(100vh - 100px)}}
@@ -175,7 +173,7 @@ p.f{margin-bottom:8px;font-size:16px}.eye{color:var(--ink)!important;margin-top:
 @keyframes hush{to{opacity:.45}}
 @media(min-width:900px){.coats .mid{max-width:760px}.all .cats{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .coats h1{text-align:center}.sheet.tint{gap:16px;padding-top:26px}.tint .seg{gap:9px 7px}.tint .seg button{min-height:44px;padding:3px 14px 4px;font-size:15px}.tint .go{min-height:54px;padding-block:6px 8px}
-@media not all and (min-width:900px) and (min-aspect-ratio:5/4){.sheet.tint{gap:4px;padding:16px 0 16px;overflow:hidden}.tint .seg,.tint .chips{flex-wrap:nowrap;justify-content:flex-start;overflow:auto hidden;scrollbar-width:none;padding:10px 20px 12px}.tint :is(.seg,.chips) button{flex:none}.tint :is(.seg,.chips)>:first-child{margin-left:auto}.tint :is(.seg,.chips)>:last-child{margin-right:auto}.tint .go{width:auto;margin:0 18px}}
+@media not all and (min-width:900px) and (min-aspect-ratio:5/4){.sheet.tint{gap:4px;padding:16px 0 16px;overflow:hidden}.tint .seg,.tint .chips{justify-content:center;padding:8px 14px 10px}.tint .seg{gap:8px 6px}.tint .seg button{padding-inline:11px}.tint :is(.seg,.chips) button{flex:none}.tint .go{width:auto;margin:0 18px}}
 @media(max-height:640px){.reel img{height:min(38vh,380px)}}
 /* the logo: first page, while loading, and on a friend's memorial page */
 .logo{display:block;height:clamp(96px,17vh,150px);aspect-ratio:995/1148;margin-bottom:6px;filter:drop-shadow(0 2px 12px #2a1e5473)}
@@ -202,3 +200,18 @@ p.f{margin-bottom:8px;font-size:16px}.eye{color:var(--ink)!important;margin-top:
 /* the support note at night, and room for the words of the star on a short phone */
 .light:not(.day) .lend{background:#47347dd9;color:#fff3e4;box-shadow:inset 0 0 0 1.5px #b9a2ec66}.light:not(.day) .lend:hover{background:#574192}
 @media(max-height:700px) and (max-width:899px){.light .lines{font-size:16.5px;line-height:1.5;gap:2px}}
+/* nothing scrolls: long things are leaves to turn, and every page fits its screen */
+.book{position:relative;pointer-events:auto;touch-action:pan-y;outline:none;width:100%;display:flex;flex-direction:column;justify-content:center;text-shadow:none;color:var(--ink);text-align:center}.book:focus-visible{outline:3px solid var(--plum);outline-offset:4px;border-radius:30px}
+.book figure{margin:0;padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;border:3px solid #fff;border-radius:30px;background:var(--milk);box-shadow:0 6px 0 #d3b9e8,0 16px 24px #4a325833}.book img{display:block;width:100%;object-fit:cover;border-radius:20px;pointer-events:none}.book figcaption{padding:4px 8px;font:400 17px/1.65 var(--read);white-space:pre-wrap;overflow-wrap:anywhere}.book .big{font:500 20px/1.6 var(--say)}.book small{font-size:14px;color:#6a5077}.book .eye{align-self:center}
+.probe{position:absolute;inset:0 0 auto;visibility:hidden}.turn{justify-content:center;pointer-events:auto}.turn span{min-width:62px;text-align:center}
+.album .mid,.coats .mid{overflow:hidden;gap:12px}.mid>.book{flex:1 1 0;min-height:0;margin:0}.mid>.turn{margin:0 auto}.album .mid h1,.coats .mid h1{margin-top:0}
+.light .book{height:min(46vh,400px)}.coats .mid{justify-content:center}.coats .mid>.book{max-height:520px}
+.coats .cats{gap:12px 9px;padding:0}.coats .cats button{font-size:13px;line-height:1.25;min-height:calc(100% - 6px)}.coats .book h2{margin:0 0 10px;font:600 18px/1.1 var(--say)}.head{display:flex;align-items:center;justify-content:center;gap:14px;margin:0!important}.coats .me{flex:none;width:72px;border-width:4px;border-radius:18px;margin:0}
+.coats .cats{grid-template-columns:repeat(4,minmax(0,1fr))}@media(min-width:900px){.coats .cats{grid-template-columns:repeat(8,minmax(0,1fr))}}.coats h1{word-break:keep-all}@media(max-width:899px){.coats h1{font-size:21px}}
+.keepsake .mid{overflow:hidden;gap:16px;padding-bottom:14px}.keepsake .shot{flex:1 1 0;min-height:0;max-height:none;margin:0 auto;border-radius:20px}.picks{display:flex;justify-content:center;gap:7px}.picks .seg{gap:7px;flex-wrap:nowrap}.picks .seg button{padding:4px 13px 5px;font-size:15px;white-space:nowrap}.fields{display:grid;gap:14px}
+.keepsake:not(.typing) .fields,.keepsake:not(.typing) #done,.typing .picks,.typing .foot>:not(#done){display:none}
+.with{display:flex;align-items:center;gap:14px;min-height:64px}.with .shot{height:64px;width:64px;object-fit:cover;border:3px solid #fff;border-radius:18px;box-shadow:0 4px 0 #cdb1e4}
+@media(min-width:900px) and (min-aspect-ratio:5/4){.keepsake .fields{display:grid!important}#edit{display:none}
+#ui>.keepsake{display:grid;grid-template-columns:auto 420px;justify-content:center!important;align-content:center;gap:clamp(12px,2.6vh,24px) 64px;padding-block:34px}.keepsake .mid{display:contents}.keepsake .shot{grid-area:1/1/5/2;height:min(84vh,760px);width:auto;border-radius:26px}.keepsake .picks{align-self:end;justify-content:flex-start;flex-wrap:wrap;gap:12px 22px;pointer-events:auto}.keepsake .fields{pointer-events:auto}.keepsake .foot{align-self:start}}
+@media(max-height:700px) and (max-width:899px){.sheet.tint{padding-top:12px}.tint .seg{flex-wrap:nowrap;gap:5px;padding-inline:8px}.tint .seg button{padding-inline:8px;font-size:14px;white-space:nowrap}.tint .chips{gap:4px 6px;padding-block:4px 8px}.coats .me{width:52px}}
+@media(max-height:640px) and (max-width:899px){#ui>section.form{padding-top:calc(var(--t) + 52px)}}
