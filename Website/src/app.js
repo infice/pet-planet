@@ -142,7 +142,7 @@ function SPOT(k,to){return`<button class="ring" data-k="${k}" ${to?`data-to="${t
 /** keeps the rings on their things while the picture moves, and lights the thing a ring stands for. The first time, each says once what it is */
 function rings(e,ok){const L=$$('.ring',e);w.can=L.map(b=>b.dataset.k);$('#mems',e).onclick=()=>read();for(const b of L){b.onpointerenter=()=>w.ask=b.dataset.k;b.onpointerleave=()=>w.ask='';b.onfocus=()=>b.matches(':focus-visible')&&(w.ask=b.dataset.k);b.onblur=()=>w.ask=''}
  const low=()=>$('.foot .go',e)?.getBoundingClientRect().top??innerHeight,at=()=>{if(!ok())return;const on=w.view!='cat';for(const b of L){const[x,y]=w.touchAt(b.dataset.k,true),s=b.lastChild,h=s.offsetWidth/2+12;b.style.transform=`translate(${x}px,${y}px)`;s.style.setProperty('--dx',Math.max(h-x,Math.min(0,innerWidth-h-x))+'px');b.classList.toggle('gone',!on);b.classList.toggle('up',!roomy.matches&&y+80>low())}requestAnimationFrame(at)};at();
- if(looked)return;(async()=>{await wait(2400);for(const b of L){if(!ok()||reading||w.view=='cat')return;looked=true;b.classList.add('say');await wait(2600);b.classList.remove('say');await wait(250)}})()}
+ if(looked)return;(async()=>{await wait(2400);for(const b of L){if(!ok()||reading||w.view=='cat')return;looked=true;b.classList.add('named');await wait(2600);b.classList.remove('named');await wait(250)}})()}
 /** where to look on the star, at the bottom of the page and apart from the things to do */
 function DOCK(){return`<div class="dock">${quiet('memorial','อนุสรณ์')}</div><button class="lamp" data-to="support">ฝากแสง</button>`}
 /** a line for the card made of what the owner told: the pet's ways and favourite place. Any of them can be changed by hand */
