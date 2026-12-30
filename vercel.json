@@ -2,14 +2,72 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "headers": [
     {
-      "source": "/(index.html)?",
-      "has": [{ "type": "query", "key": "p" }],
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, noarchive" }]
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noarchive"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin"
+        }
+      ]
     },
     {
-      "source": "/(index.html)?",
-      "missing": [{ "type": "query", "key": "p" }],
-      "headers": [{ "key": "Link", "value": "<https://songnong.vercel.app/>; rel=\"canonical\"" }]
+      "source": "/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "p"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://songnong.vercel.app/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "p"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noarchive"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "missing": [
+        {
+          "type": "query",
+          "key": "p"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://songnong.vercel.app/>; rel=\"canonical\""
+        }
+      ]
     }
   ]
 }
