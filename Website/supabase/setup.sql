@@ -1,4 +1,4 @@
--- ส่งน้องกลับดาว: where memorial pages are kept once an owner opens one to visitors.
+-- ส่งน้องส่องดาว: where memorial pages are kept once an owner opens one to visitors.
 -- Run it once in the SQL editor of the Supabase project. Running it again is harmless and keeps all data.
 -- The tables sit in their own schema, which the web API cannot reach. The site only calls the sn_ functions below.
 -- An owner proves a page is theirs with a secret kept in their browser; only its hash is stored here.

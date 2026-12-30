@@ -178,3 +178,8 @@ p.f{margin-bottom:8px;font-size:16px}.eye{color:var(--ink)!important;margin-top:
 .coats h1{text-align:center}.sheet.tint{gap:16px;padding-top:26px}.tint .seg{gap:9px 7px}.tint .seg button{min-height:44px;padding:3px 14px 4px;font-size:15px}.tint .go{min-height:54px;padding-block:6px 8px}
 @media not all and (min-width:900px) and (min-aspect-ratio:5/4){.sheet.tint{gap:4px;padding:16px 0 16px;overflow:hidden}.tint .seg,.tint .chips{flex-wrap:nowrap;justify-content:flex-start;overflow:auto hidden;scrollbar-width:none;padding:10px 20px 12px}.tint :is(.seg,.chips) button{flex:none}.tint :is(.seg,.chips)>:first-child{margin-left:auto}.tint :is(.seg,.chips)>:last-child{margin-right:auto}.tint .go{width:auto;margin:0 18px}}
 @media(max-height:640px){.reel img{height:min(38vh,380px)}}
+/* the logo: first page, while loading, and on a friend's memorial page */
+.logo{display:block;height:clamp(96px,17vh,150px);aspect-ratio:995/1148;margin-bottom:6px;filter:drop-shadow(0 2px 12px #2a1e5473)}
+#load img{display:block;height:min(24vh,190px);margin:0 auto 22px}
+#mark{height:62px;margin-top:-6px;transition:filter .8s}body:has(#ui>section.light:last-child:not(.day)) #mark{filter:brightness(0) invert(1)}#mark[hidden],#back:not([hidden])+#mark{display:none}
+@media(min-width:900px) and (min-aspect-ratio:5/4){.logo{height:min(26vh,210px);margin-bottom:12px}}
