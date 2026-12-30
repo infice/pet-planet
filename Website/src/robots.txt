@@ -1,0 +1,6 @@
+# Everyone may read this site, AI assistants included.
+# Memorial links (?p=) are kept out of search by a noindex header in vercel.json. Do not block them here: a crawler that can't open a page never sees its noindex.
+User-agent: *
+Allow: /
+
+Sitemap: https://songnong.vercel.app/sitemap.xml

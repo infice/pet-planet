@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/(index.html)?",
+      "has": [{ "type": "query", "key": "p" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, noarchive" }]
+    },
+    {
+      "source": "/(index.html)?",
+      "missing": [{ "type": "query", "key": "p" }],
+      "headers": [{ "key": "Link", "value": "<https://songnong.vercel.app/>; rel=\"canonical\"" }]
+    }
+  ]
+}

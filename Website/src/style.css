@@ -271,3 +271,5 @@ p.f{margin-bottom:8px;font-size:16px}
 .own{position:fixed;right:calc(22px + env(safe-area-inset-right));bottom:calc(9px + env(safe-area-inset-bottom));font:400 12px/1.5 var(--read);opacity:.85;pointer-events:none}.lamp{bottom:calc(20px + env(safe-area-inset-bottom))}
 @media(min-width:900px) and (min-aspect-ratio:5/4){.own{right:34px;bottom:16px;font-size:13px}.lamp{bottom:28px}}
 @media(max-height:700px) and (max-width:899px){body:has(#ui>section:last-child .tint) #mark,body:has(#ui>.tint:last-child) #mark{display:none}}/* no room above the cat there */
+/* first page: the way to the page that tells what this place is */
+.what{padding:10px 16px;margin-bottom:-10px;color:inherit;font-size:15px;line-height:1.6;text-underline-offset:4px;text-decoration-thickness:1px}
