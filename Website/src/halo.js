@@ -1,0 +1,12 @@
+// Light around the thing under the pointer. The thing alone is drawn as a mask, and the glow is laid around the mask, so it follows any shape.
+// const h=halo(renderer,{name:[objects]}); after the scene: h.draw(scene,camera,name or '',seconds since the last frame,mood)
+import*as T from'three';
+export function halo(r,things){const LAYER=5,rt=new T.WebGLRenderTarget(2,2,{samples:4}),white=new T.MeshBasicMaterial({color:'#fff',side:T.DoubleSide}),z=new T.Vector2,back=new T.Color,cam=new T.OrthographicCamera(-1,1,1,-1,0,1),meshes={};
+ const mat=new T.ShaderMaterial({name:'Halo',transparent:true,depthTest:false,depthWrite:false,uniforms:{map:{value:rt.texture},px:{value:new T.Vector2},k:{value:0},col:{value:new T.Color}},vertexShader:'varying vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader:`varying vec2 q;uniform sampler2D map;uniform vec2 px;uniform float k;uniform vec3 col;void main(){float a=texture2D(map,q).r,line=a,soft=0.;for(int i=0;i<16;i++){float t=float(i)*.3926991;vec2 d=vec2(cos(t),sin(t))*px;line=max(line,texture2D(map,q+d*3.).r);soft+=texture2D(map,q+d*6.).r*.45+texture2D(map,q+d*11.).r*.33+texture2D(map,q+d*17.).r*.22;}soft/=16.;float o=1.-a;gl_FragColor=vec4(col,k*(o*max(line*.95,min(1.,soft*1.5))+a*.13));\n#include <colorspace_fragment>\n}`});
+ const page=new T.Scene;page.add(new T.Mesh(new T.PlaneGeometry(2,2),mat));page.children[0].frustumCulled=false;let k=0,now='';
+ for(const n in things){meshes[n]=[];for(const g of things[n])g.traverse(o=>{if(o.isMesh&&!/Hit$/.test(o.name)&&!/Shadow|Veil/.test(o.material.name))meshes[n].push(o)})}
+ return{draw(scene,c,name,dt,mood){if(name&&name!=now){if(k<.05||!now)now=name;else name=''}k+=((name?1:0)-k)*(1-Math.exp(-dt*(name?11:14)));if(k<.01){k=0;now='';return}
+  r.getDrawingBufferSize(z);if(rt.width!=z.x||rt.height!=z.y)rt.setSize(z.x,z.y);const s=r.getPixelRatio(),bg=scene.background,al=r.getClearAlpha(),auto=r.autoClear;mat.uniforms.px.value.set(s/z.x,s/z.y);mat.uniforms.k.value=k;mat.uniforms.col.value.set('#ffe9a8').lerp(back.set('#fffbe6'),mood);
+  r.getClearColor(back);for(const o of meshes[now])o.layers.enable(LAYER);c.layers.set(LAYER);scene.background=null;scene.overrideMaterial=white;r.setClearColor(0,1);r.setRenderTarget(rt);r.clear();r.render(scene,c);
+  r.setRenderTarget(null);scene.overrideMaterial=null;scene.background=bg;c.layers.set(0);for(const o of meshes[now])o.layers.disable(LAYER);r.setClearColor(back,al);r.autoClear=false;r.render(page,cam);r.autoClear=auto}}}
