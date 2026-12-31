@@ -16,63 +16,60 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#cdb6ec">
+<meta name="theme-color" content="#b7bdf0">
 <link rel="icon" type="image/png" sizes="96x96" href="icon.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="icon.svg">
 <link rel="apple-touch-icon" href="icon_home.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@400;600&family=Playpen+Sans+Thai:wght@500;600&display=swap">
 <style>
-:root{--ink:#4a3258;--plum:#5b3f78;--say:"Playpen Sans Thai","Noto Sans Thai",cursive;--read:"Noto Sans Thai Looped","Noto Sans Thai",sans-serif}
+:root{--say:"Playpen Sans Thai","Noto Sans Thai",cursive;--read:"Noto Sans Thai Looped","Noto Sans Thai",sans-serif}
 *{box-sizing:border-box;margin:0}
-body{min-height:100dvh;color:var(--ink);font:16px/1.7 var(--read);background:linear-gradient(#54459c,#8f76cc 34%,#d5a3d4 62%,#fbcfc4 84%,#ffe3cf) fixed;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-#sky{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#sky.held{cursor:grabbing}
-.wrap{position:relative;display:flex;flex-direction:column;min-height:100dvh;padding:max(16px,env(safe-area-inset-top)) 14px max(20px,env(safe-area-inset-bottom));pointer-events:none}
-.wrap a,.wrap button,.card{pointer-events:auto}
-.logo{display:block;height:70px;width:auto;margin:auto;filter:drop-shadow(0 2px 10px #2a1e5473)}header{display:flex}header a{margin:auto}
-.room{flex:1;min-height:190px;position:relative}
-.count{position:absolute;inset:auto 0 14px;text-align:center;font:500 18px/1.5 var(--say);text-shadow:0 0 10px #fff3ee,0 0 3px #fff3eecc}
-.card{background:#fffaf4f2;border-radius:30px;padding:18px 12px 18px;box-shadow:0 16px 36px #5b3f7840}
-.panels{display:grid;padding:0 10px}.js .panels>*{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s,transform .45s,visibility 0s .3s}.js .panels>.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s .12s,transform .55s .12s cubic-bezier(.2,1.2,.4,1)}
-h1,h2{font:500 21px/1.45 var(--say);margin-bottom:4px;text-wrap:balance}p{text-wrap:pretty}.panels a{color:var(--plum)}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 16px}html:not(.js) :is(.tabs,#sound){display:none}
-.tabs button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:64px;padding:6px 2px;border:0;border-radius:20px;background:#efe3f6;color:inherit;font:400 13px/1.35 var(--read);cursor:pointer;transition:background .2s,transform .22s cubic-bezier(.3,1.7,.5,1),box-shadow .2s;box-shadow:0 3px 0 #d3bfe2}
-.tabs svg{width:24px;height:24px;fill:#a58ad2;transition:transform .4s cubic-bezier(.3,1.9,.5,1),fill .2s}.tabs button:active{transform:translateY(3px);box-shadow:0 0 0 #d3bfe2}
-.tabs [aria-selected=true]{background:#ffe9b0;font-weight:600;box-shadow:0 3px 0 #e9bd77}.tabs [aria-selected=true] svg{fill:#e08f3c;transform:scale(1.18) rotate(-8deg)}
-.go{display:block;margin:0 8px 4px;padding:11px 24px 13px;border:3px solid #fff8e2;border-radius:32px;background:linear-gradient(#ffefbd,#ffd98c);box-shadow:0 6px 0 #e2a65c,0 14px 20px #4a325826;color:var(--ink);font:600 19px/1.4 var(--say);text-align:center;text-decoration:none;transition:transform .2s}.go:active{transform:translateY(5px);box-shadow:0 1px 0 #e2a65c}
-#sound{position:absolute;right:16px;top:max(16px,env(safe-area-inset-top));width:44px;height:44px;border:0;border-radius:50%;background:#fffaf4d9;color:var(--plum);cursor:pointer}#sound svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}#sound[aria-pressed=true] .x,#sound[aria-pressed=false] .w{display:none}
-:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
-#veil{position:fixed;inset:0;background:#4b3a78;opacity:0;pointer-events:none;transition:opacity .7s .35s}.leaving #veil{opacity:1}.leaving .wrap{opacity:0;transition:opacity .4s}
-@media(max-height:700px){body{font-size:15px;line-height:1.6}.logo{height:52px}.tabs button{min-height:56px}.tabs{margin:10px 0 12px}.card{padding:14px 10px 14px}.room{min-height:150px}.count{font-size:16px;bottom:8px}h1,h2{font-size:19px}}
-@media(min-width:900px) and (min-aspect-ratio:5/4){.wrap{display:grid;grid-template:auto 1fr/minmax(400px,470px) 1fr;column-gap:32px;padding:36px 5vw 44px;height:100dvh;min-height:560px}header{grid-area:1/1}header a{margin:0}#sound{top:36px;right:5vw}.logo{height:112px}.card{grid-area:2/1;align-self:center;padding:28px 20px 24px}.room{grid-area:1/2/3/3}.count{font-size:24px;bottom:7vh}h1,h2{font-size:25px}.panels{font-size:17px}.tabs button{font-size:14px}}
-@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
+body{--ink:#43295a;--halo:#fff6f0;height:100dvh;overflow:hidden;color:var(--ink);font:17px/1.7 var(--read);background:linear-gradient(#9db8f0,#d3cff8 55%,#fbe3e6);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;transition:color .8s}
+body.night{--ink:#fff6ee;--halo:#2a1f60}
+#sky,#veil{position:fixed;inset:0;width:100%;height:100%}#sky{touch-action:none;opacity:0;transition:opacity .8s}.ready #sky{opacity:1}
+/* the words sit on a blur that fades into the picture: from below on a phone, from the left on a wide screen */
+#veil{pointer-events:none;-webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15);--m:linear-gradient(#0000 46%,#000 63%);-webkit-mask:var(--m);mask:var(--m);background:#fff4f29c;transition:background .8s}.night #veil{background:#2a1f6070}
+.wrap{position:relative;height:100dvh;display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);padding:max(12px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));pointer-events:none}.wrap :is(a,button,.read){pointer-events:auto}
+.logo{grid-area:1/1;height:56px;width:max-content;display:block;z-index:1}.logo img{height:100%;width:auto;display:block}.logo .w,.night .logo .p{display:none}.night .logo .w{display:block}
+.right{grid-area:1/1/3/2;display:flex;flex-direction:column;min-height:0}.room{flex:1;min-height:0}
+.count{text-align:center;font:600 19px/1.4 var(--say);text-shadow:0 0 14px var(--halo),0 0 4px var(--halo)}.count b{display:block;height:92px;font-weight:600;font-size:80px;line-height:92px}.ready .count b{color:#0000;text-shadow:none}
+.read{grid-area:3/1;height:206px;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;padding-left:26px;--m:linear-gradient(#0000,#000 7%,#000 92%,#0000);-webkit-mask:var(--m);mask:var(--m)}.read::-webkit-scrollbar{display:none}
+.read section{height:206px;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center}.js .read section{opacity:.3;transition:opacity .35s}.js .read .on{opacity:1}
+h1,h2{font:600 25px/1.4 var(--say);margin-bottom:6px;text-wrap:balance}p{text-wrap:pretty}.read a{color:inherit;font-weight:600}
+.dots{grid-area:3/1;align-self:center;justify-self:start;margin-left:-14px;display:grid}html:not(.js) .dots{display:none}.dots button{width:32px;height:32px;border:0;padding:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}.dots i{width:8px;height:8px;border-radius:9px;background:currentColor;opacity:.4;transition:.3s}.dots [aria-current=true] i{height:22px;opacity:1}
+.go{grid-area:4/1;margin-top:12px;display:block;padding:12px 28px 15px;border:3px solid #fff8e2;border-radius:36px;background:linear-gradient(#ffefbd,#ffd98c);box-shadow:0 6px 0 #e2a65c,0 14px 20px #4a325826;color:#4a3258;font:600 22px/1.4 var(--say);text-align:center;text-decoration:none;transition:transform .2s}.go:active{transform:translateY(5px);box-shadow:0 1px 0 #e2a65c}
+.pin{position:fixed;left:0;top:0;width:64px;height:76px;margin:-52px 0 0 -32px;border:0;background:none;cursor:pointer;border-radius:24px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(max-height:700px) and (max-width:899px){body{font-size:16px;line-height:1.6}.logo{height:46px}.read,.read section{height:178px}h1,h2{font-size:22px;margin-bottom:2px}.count{font-size:17px}.count b{height:68px;line-height:68px;font-size:58px}.go{font-size:20px;padding:9px 24px 12px}}
+@media(max-width:350px){h1,h2{font-size:20px}body{font-size:15px}}
+@media(min-width:900px){
+.wrap{grid-template:auto minmax(0,1fr) auto/minmax(0,46fr) minmax(0,54fr);padding:36px 4vw 44px 6vw;gap:0 2vw}.logo{height:clamp(84px,14vh,128px);margin-left:22px}
+.right{grid-area:1/2/4/3}.count{font-size:clamp(22px,1.9vw,30px)}.count b{height:clamp(104px,18vh,180px);line-height:clamp(104px,18vh,180px);font-size:clamp(90px,16vh,160px)}
+.read{grid-area:2/1;height:auto;max-width:660px;padding-left:46px;margin:6px 0;--m:linear-gradient(#0000,#000 14%,#000 86%,#0000)}.read section{height:52%;min-height:196px}.read::before,.read::after{content:"";display:block;height:24%}
+h1,h2{font-size:clamp(32px,2.9vw,48px);line-height:1.35;margin-bottom:10px}.read p{font-size:clamp(19px,1.45vw,23px);max-width:25em}.dots{grid-area:2/1;margin-left:0}
+.go{grid-area:3/1;justify-self:start;margin:6px 0 0 46px;padding:15px 52px 18px;border-radius:42px;font-size:clamp(23px,1.8vw,28px)}
+#veil{--m:linear-gradient(90deg,#000 36%,#0000 58%)}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="sky" aria-hidden="true"></canvas><div id="veil"></div>
 <div class="wrap">
-<header><a href="./"><img class="logo" src="logo_white.svg" width="995" height="1148" alt="ส่งน้องส่องดาว หน้าแรก"></a><button id="sound" aria-pressed="true" aria-label="ปิดเสียง"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.500L12 18.500V5.500L7.500 9.500z"/><path class="w" d="M15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></header>
-<div class="room"><p class="count" id="count">ดาวดวงแรกๆ กำลังส่องแสง</p></div>
-<main class="card">
-<div class="panels">
-<section class="on" id="p"><h1>สำหรับวันที่สูญเสียสัตว์เลี้ยง</h1><p>มาส่งน้องกลับดาวด้วยกันที่นี่ ระหว่างนี้ลองแตะหรือลากดาวเล่นดูก่อนก็ได้</p></section>
-<section role="tabpanel" id="p-cat" aria-labelledby="t-cat"><h2>ที่เงียบๆ ให้ส่งน้องกลับดาว</h2><p>จะเพิ่งเสียน้องไปหรือนานแล้วก็มาได้ เล่าเรื่องน้องให้ฟัง แล้วส่งน้องกลับดาวเมื่อคุณพร้อม ส่วนที่เหลืออยากให้ได้เจอเอง</p></section>
-<section role="tabpanel" id="p-flower" aria-labelledby="t-flower"><h2>อนุสรณ์ออนไลน์ของน้อง</h2><p>เก็บรูปและความทรงจำไว้ด้วยกัน ถ้าอยากให้เพื่อนมาเยี่ยม ก็ส่งลิงก์ให้เขามาวางดอกไม้หรือจุดเทียน หน้านี้ไม่ขึ้นในผลค้นหา และปิดได้ทุกเมื่อ</p></section>
-<section role="tabpanel" id="p-heart" aria-labelledby="t-heart"><h2>คิดถึงขนาดนี้ ไม่แปลกเลย</h2><p>น้องอยู่ในทุกวันของเรา พอไม่อยู่ บ้านก็เงียบไปหมด ค่อยๆ เสียใจได้ ถ้าคืนไหนหนักเกินไป โทร <a href="tel:1323">1323</a> สายด่วนสุขภาพจิต มีคนรับฟังตลอด 24 ชั่วโมง</p></section>
-<section role="tabpanel" id="p-paw" aria-labelledby="t-paw"><h2>ฟรีเสมอ ไม่ต้องสมัคร</h2><p>ตอนนี้มีแต่น้องแมว ส่วนน้องหมากำลังเตรียมที่ให้อยู่ รูปและเรื่องของน้องอยู่ในเครื่องของคุณ จนกว่าคุณจะเปิดให้คนมาเยี่ยม</p></section>
-</div>
-<div class="tabs" role="tablist" aria-label="เรื่องของที่นี่">
-<button role="tab" id="t-cat" data-k="cat" aria-controls="p-cat" aria-selected="false" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l5 3.4a11 11 0 016 0L20 3l1 8.500a9 9 0 01-18 0z"/></svg>ที่นี่คืออะไร</button>
-<button role="tab" id="t-flower" data-k="flower" aria-controls="p-flower" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9.200a4 4 0 113.700 2.200 4 4 0 11-1.300 5.600 4 4 0 11-4.800 0 4 4 0 11-1.300-5.600A4 4 0 1112 9.200z"/></svg>อนุสรณ์</button>
-<button role="tab" id="t-heart" data-k="heart" aria-controls="p-heart" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16 2.500 12.500 2.500 8.800A5 5 0 0112 6.600a5 5 0 019.500 2.200C21.500 12.500 19 16 12 21z"/></svg>วันที่คิดถึง</button>
-<button role="tab" id="t-paw" data-k="paw" aria-controls="p-paw" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.500c3.200 0 6 3.200 6 6.200 0 3.600-3.800 2.400-6 2.400s-6 1.200-6-2.400c0-3 2.800-6.200 6-6.200zM6.200 8.200a2.200 2.700 0 11-3 3.600 2.200 2.700 0 013-3.600zM9 3.200a2.200 2.800 0 11-.1 5.600A2.200 2.800 0 019 3.200zM15 3.200a2.200 2.800 0 11-.1 5.600 2.200 2.800 0 01.1-5.600zM17.800 8.200a2.200 2.700 0 113 3.600 2.200 2.700 0 01-3-3.600z"/></svg>อยากรู้ก่อน</button>
-</div>
-<a class="go" href="./">อยากเล่าเรื่องน้อง</a>
+<a class="logo" href="./"><img class="p" src="logo.svg" width="995" height="1148" alt="ส่งน้องส่องดาว หน้าแรก"><img class="w" src="logo_white.svg" width="995" height="1148" alt="" aria-hidden="true"></a>
+<div class="right"><p class="count" id="count"><b></b>ดาวดวงแรกๆ กำลังส่องแสง</p><div class="room"></div></div>
+<main class="read" tabindex="0">
+<section class="on"><h1>สำหรับวันที่สูญเสียสัตว์เลี้ยง</h1><p>มาส่งน้องกลับดาวด้วยกันที่นี่ ค่อยๆ เลื่อนอ่านได้ หรือจะเริ่มเล่าเรื่องน้องเลยก็ได้</p></section>
+<section><h2>ที่เงียบๆ ให้ส่งน้องกลับดาว</h2><p>จะเพิ่งเสียน้องไปหรือนานแล้วก็มาได้ เล่าเรื่องน้องให้ฟัง แล้วส่งน้องกลับดาวเมื่อคุณพร้อม ส่วนที่เหลืออยากให้ได้เจอเอง</p></section>
+<section><h2>อนุสรณ์ออนไลน์ของน้อง</h2><p>เก็บรูปและความทรงจำไว้ด้วยกัน ถ้าอยากให้เพื่อนมาเยี่ยม ก็ส่งลิงก์ให้เขามาวางดอกไม้หรือจุดเทียนได้</p></section>
+<section><h2>คิดถึงขนาดนี้ ไม่แปลกเลย</h2><p>พอน้องไม่อยู่ บ้านก็เงียบไปหมด ค่อยๆ เสียใจได้ ถ้าคืนไหนหนักเกินไป โทร <a href="tel:1323">1323</a> มีคนรับฟังตลอด 24 ชั่วโมง</p></section>
+<section><h2>ฟรีเสมอ ไม่ต้องสมัคร</h2><p>ตอนนี้มีแต่น้องแมว ส่วนน้องหมากำลังเตรียมที่ให้อยู่ รูปและเรื่องของน้องอยู่ในเครื่องของคุณ จนกว่าจะเปิดให้คนมาเยี่ยม</p></section>
 </main>
+<div class="dots"><button aria-label="เริ่มต้น" aria-current="true"><i></i></button><button aria-label="ที่นี่คืออะไร"><i></i></button><button aria-label="อนุสรณ์"><i></i></button><button aria-label="วันที่คิดถึง"><i></i></button><button aria-label="อยากรู้ก่อน"><i></i></button></div>
+<a class="go" href="./">อยากเล่าเรื่องน้อง</a>
 </div>
-<div id="veil"></div>
 <script type="module" src="about.js"></script>
 </body>
 </html>
