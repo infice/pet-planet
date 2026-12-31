@@ -20,7 +20,11 @@ node Website/build.js    # Website/dist holds the whole site as plain files
 - `Website/supabase/setup.sql` the database for memorial pages that owners open to visitors. Run it once in the project's SQL editor. `stars.sql` is the part that counts pets sent to their star, for a database made before it
 - `Cat_1_v5/web`, `Scene_*/`, `Offerings/web` the cat, the scenes and the flowers and candles, as the site loads them
 
-What an owner writes stays in their browser. A memorial page goes online only when they open it to visitors, and only with the memories they chose to show.
+What an owner writes stays in their browser. A memorial page goes online only when they open it to visitors, and only with the memories they chose to show. An owner can also keep a pet with a LINE or Google account, to open it on any device: then all of it is kept online, for that owner only.
+
+## Signing in
+
+`Website/src/account.js` holds all of it, and `Website/supabase/account.sql` is its database side (run once, after `setup.sql`). A way to sign in shows only when `READY` in `account.js` says so; `?login` in the address shows it anyway. Before turning one on: set it up in Supabase (`google`, `custom:line`), put the contact into `privacy.html`, and change the last part of `about.html`, which says that everything stays on the device.
 
 ## Made with
 

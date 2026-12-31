@@ -1,5 +1,5 @@
 // The story, page by page, as in the storyboard. The 3D is in world.js.
-import{world}from'./world.js';import{load,save,wipe,shrink,gifts,saveGifts,who}from'./store.js';import*as net from'./online.js';import{sound}from'./sound.js';import{COATS,GROUPS}from'./coats.js';import{nameOf,coatOf,tintOf,plain,parts,mend,known}from'./coat.js';import{hand}from'./hand.js';import{link,pack,unpack}from'./memorial.js';import{cue}from'./cue.js';import{card}from'./card.js';import{bookPages}from'./book_pages.js';
+import{world}from'./world.js';import{shrink,gifts,saveGifts,who}from'./store.js';import{load,save,wipe,account}from'./account.js';import*as net from'./online.js';import{sound}from'./sound.js';import{COATS,GROUPS}from'./coats.js';import{nameOf,coatOf,tintOf,plain,parts,mend,known}from'./coat.js';import{hand}from'./hand.js';import{link,pack,unpack}from'./memorial.js';import{cue}from'./cue.js';import{card}from'./card.js';import{bookPages}from'./book_pages.js';
 const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ui=$('#ui'),veil=$('#veil'),stage=$('#stage'),back=$('#back'),bar=$('#bar'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const FRESH=()=>({name:'',photo:'',habit:'',place:'',coat:'',tint:null,from:null,hand:[],collar:'#d97d9f',words:[],mem:[],years:'',line:'',word:'ไปวิ่งเล่นบนดาวแล้ว',at:'',kept:false,page:null,star:'',counted:false});
@@ -161,7 +161,7 @@ function LEND(){return`<button class="lend" data-to="support">${gift('Candle_Jar
 let starFrom='visit',lendFrom='visit',again=false;      // where the card and the support page go back to; again: the words of the star were read already
 let looked=false,last='';
 /** a visitor goes on to their own pet */
-async function own(){guest=false;pictures=null;query.delete('p');history.replaceState(null,'',location.pathname+(query.size?'?'+query:''));P=mend({...FRESH(),...await load()});spot='me';await bring();dress();w.place(P.place).catch(()=>{});w.photo(P.photo||null)?.catch?.(()=>{});sync();show(P.kept?'visit':'welcome')}
+async function own(to){guest=false;pictures=null;const q=new URLSearchParams(location.search);q.delete('p');history.replaceState(null,'',location.pathname+(q.size?'?'+q:''));P=mend({...FRESH(),...await load()});spot='me';await bring();dress();w.place(P.place).catch(()=>{});w.photo(P.photo||null)?.catch?.(()=>{});sync();show(typeof to=='string'?to:P.kept?'visit':'welcome')}
 /** the day the owner gave a memory, 'yyyy-mm-dd' or nothing. m.d is only when it was written, and is not shown */
 const DAY=s=>s?new Date(s+'T00:00').toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'}):'',TODAY=()=>{const d=new Date;return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const BACK={support:()=>lendFrom,memorial:()=>guest?'':seenFrom,offer:'memorial',name:'welcome',photo:'name',habit:'photo',place:'habit',colour:()=>goal=='visit'?'visit':'place',coat:()=>via=='adjust'?'adjust':P.photo?'colour':goal=='visit'?'visit':'place',meet:()=>P.photo?'colour':'coat',adjust:'meet2',meet2:()=>P.photo?'colour':'coat',pet:'meet2',words:'pet',hug:'words',gate:'words',add:'visit',card:()=>starFrom,restart:()=>P.kept?'visit':'welcome'};
@@ -208,7 +208,7 @@ async function show(k,{same}={}){if(busy||!PAGES[k])return;busy=true;const pg=PA
  if(pg.far?.())w.arrive();whisper(false);w.side=beside(k);w.lift=0;if(pg.night!==undefined)w.night=pg.night;if(pg.morning!==undefined)w.morning=typeof pg.morning=='function'?pg.morning():pg.morning;if(moves&&(pg.d=='gate'||pg.d=='star'||!old||hid||pg.lids))w.snap();
  if(now&&now!=k&&(k=='memorial'&&now!='offer'||k=='offer'))sound.calm();now=k;listen(k,pg.d);$('#mark').hidden=k=='welcome'&&!P.at;document.body.className=(cover?'paper ':'')+(pg.sky?'sky':'');setTimeout(()=>w.covered=now==k&&(cover||!!pg.sky),900);if(!cover&&!pg.sky)w.covered=false;
  const t=document.createElement('template');t.innerHTML=pg.html();const e=t.content.firstElementChild;if(pg.d&&!alone(k))e.classList.add('beside');ui.append(e);for(const b of $$('[data-to]',e))b.addEventListener('click',()=>show(b.dataset.to));
- back.hidden=!backTo(k);bar.classList.toggle('away',!!pg.bare||k=='sit'&&false);busy=false;pg.run?.(e,ok);here=e;await wait(same?0:moves?250:80);e.classList.add('in');veil.classList.remove('on');$('h1',e)?.focus({preventScroll:true})}
+ back.hidden=!backTo(k);bar.classList.toggle('away',!!pg.bare||k=='sit'&&false);busy=false;pg.run?.(e,ok);account.dress(k,e);here=e;await wait(same?0:moves?250:80);e.classList.add('in');veil.classList.remove('on');$('h1',e)?.focus({preventScroll:true})}
 let live=0,here;
 function fail(){veil.classList.remove('on');$('#load').classList.remove('off');$('#load p').className='';$('#load p').textContent='โหลดภาพไม่สำเร็จ ลองเช็กอินเทอร์เน็ต แล้วเปิดหน้านี้อีกครั้งนะ'}
 /** the water in the logo, 0..1. Between two loaded parts it keeps creeping up, slower and slower */
@@ -219,6 +219,8 @@ const heard=v=>{$('#sound').ariaPressed=v;$('#sound').ariaLabel=v?'ปิดเ�
 const listen=(k,d)=>{if(k=='sit')sound.place('quiet');else if(d=='star')sound.place(P.place||'meadow',{late:lit()});else if(d=='gate')sound.place('gate',{slow:5});else if(d)sound.place('room')};
 /** every button answers with a small sound. Those that open the memorial or the book, turn a page or have a bell of their own are left out */
 document.addEventListener('click',v=>{const b=v.target.closest?.('button');if(!b||b.disabled||b.matches('#sound,.ring,#prev,#next,.tome .shut'))return;if(b.matches('.switch'))sound.flip(b.ariaChecked!='true');else sound.tap(b.matches('.go'))},true);
+/** what account.js needs to know about the pages here */
+account.join({PAGES,BACK,show,paper,go,quiet,esc,N,own,sync,guest:()=>guest,get now(){return now},get P(){return P},set P(v){P=mend({...FRESH(),...v})},fresh(){dress();w.place(P.place).catch(()=>{});w.photo(P.photo||null)?.catch?.(()=>{})}});
 let visitor=unpack(location.hash.match(/^#m=(.+)/)?.[1]||''),gone=false;addEventListener('hashchange',()=>/^#[mp]=/.test(location.hash)&&location.reload());
 try{if(/^#p=/.test(location.hash)||query.has('p')){const v=visiting&&net.online&&await net.visit(visiting),c=v&&unpack(v.card);if(c){visitor={...c,photo:v.photo,mem:v.mem};pictures=v.pictures}else gone=true}guest=gone||!!visitor;P=mend(visitor?{...FRESH(),...visitor}:{...FRESH(),...await load()});
  w=await world(stage,{progress:v=>v<1&&fill(v+.2),on(k,v){if(k=='bell')sound.bell(v);if(k=='heart')sound.heart();if(here&&PAGES[now]?.on?.[k])PAGES[now].on[k](here,v)}});
@@ -226,4 +228,4 @@ try{if(/^#p=/.test(location.hash)||query.has('p')){const v=visiting&&net.online&
  setInterval(()=>{if(now=='pet'||now=='visit')sound.purr(w.joy)},200);
  if(guest)spot=visiting||location.hash.slice(3,120);await bring();sync();if(P.kept||P.star)tally();if(P.photo)w.photo(P.photo).catch(()=>{});if(P.at||P.place)w.place(P.place).catch(()=>{});dress();
  const q=/^(localhost|127\.|192\.168\.)/.test(location.hostname)&&new URLSearchParams(location.search).get('s');window.W={w,show,get P(){return P},get now(){return now}};await full;$('#load').classList.add('off');
- new Image().src='coats/thumbs.webp';await show(gone?'gone':guest?'memorial':q&&PAGES[q]?q:P.kept?'visit':'welcome')}catch(e){console.error(e);fail()}
+ new Image().src='coats/thumbs.webp';await show(gone?'gone':guest?'memorial':account.first||(q&&PAGES[q]?q:P.kept?'visit':'welcome'))}catch(e){console.error(e);fail()}

@@ -1,0 +1,10 @@
+/* signing in, and the pets kept with an account */
+.ways{display:grid;gap:14px;margin:6px 0}
+.way{display:flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:8px 22px 10px;border-radius:30px;font:600 18px/1.4 var(--read);transition:transform .16s,box-shadow .16s}.way svg{width:26px;height:26px;flex:none}
+.way.line{background:#06c755;color:#fff;box-shadow:0 5px 0 #049a41,0 12px 18px #4a32581f}.way.google{background:#fff;color:#1f1f1f;box-shadow:0 5px 0 #cdb1e4,0 12px 18px #4a32581f}
+.way:active{transform:translateY(4px);box-shadow:0 1px 0 #0003}.way:disabled{opacity:.6;cursor:default}
+.form .mid a{color:inherit;font-weight:600;text-underline-offset:3px}.note:empty{display:none}
+.pets{display:grid;gap:14px}.pets [data-id]{width:100%;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;min-height:62px;padding:12px 22px 14px;border:3px solid #fff;border-radius:26px;background:#fdf1f3;box-shadow:0 5px 0 #cdb1e4,0 12px 18px #4a32581f;text-align:left;transition:transform .16s,box-shadow .16s}.pets [data-id]:active{transform:translateY(4px);box-shadow:0 1px 0 #cdb1e4}
+.pets b{font:600 19px/1.5 var(--say);overflow-wrap:anywhere}.pets small{font:400 14.5px/1.5 var(--read)}.lone{display:grid;gap:6px;justify-items:end}
+.toast{position:fixed;z-index:8;left:50%;top:calc(var(--t) + 58px);width:max-content;max-width:min(400px,calc(100vw - 40px));transform:translateX(-50%);padding:11px 22px 13px;border-radius:24px;background:#fffaf4;color:var(--ink);font:500 16px/1.6 var(--say);text-align:center;box-shadow:0 6px 24px #2d2a6340;pointer-events:none;animation:toast 6s both}
+@keyframes toast{0%{opacity:0}8%,88%{opacity:1}100%{opacity:0}}

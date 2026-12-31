@@ -1,6 +1,7 @@
 // Memorial pages that other people can open. Only a page the owner opens is sent here (Supabase, set up by supabase/setup.sql); all else stays in store.js.
 const URL='https://ypnzorgvjallbmrxbeol.supabase.co',KEY='sb_publishable_dR9eCfDuaBnrPjl_uziVtQ_Puq79Wur';      // KEY = the project's publishable key, made to be public. Empty: nothing is online and links carry the page inside them
 const at=/^(localhost|127\.)/.test(location.hostname)&&new URLSearchParams(location.search).get('db'),base=at?'http://localhost:'+(+at):URL,key=at?'local':KEY;      // ?db=8140 tries a database on this computer
+export{base,key};
 export const online=!!key&&!window.claude&&!/(^|\.)(claude\.ai|claudeusercontent\.com)$/.test(location.hostname);
 async function call(f,a){const c=new AbortController,t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(`${base}/rest/v1/rpc/sn_${f}`,{method:'POST',headers:{apikey:key,'content-type':'application/json'},body:JSON.stringify(a),signal:c.signal});if(!r.ok)throw Error(`${f} ${r.status} ${(await r.text()).slice(0,200)}`);const s=await r.text();return s?JSON.parse(s):null}finally{clearTimeout(t)}}
 /** text nobody can guess: 12 bytes for a link, 32 for a secret */
@@ -10,7 +11,7 @@ const picture=s=>typeof s=='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$
 async function lighter(u){const i=new Image;i.src=u;await i.decode();const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);for(let q=.82;q>.3;q-=.15){const s=c.toDataURL('image/jpeg',q);if(s.length<590000)return s}throw Error('picture too big')}
 /** the day of a memory travels in front of its words, between two marks nobody can see or type */
 const dated=m=>(m.day?`\u2063${m.day}\u2063`:'')+(m.t||''),undated=s=>{const k=s.match(/^\u2063(\d{4}-\d\d-\d\d)\u2063/);return k?{day:k[1],t:s.slice(12)}:{day:'',t:s}};
-const mark=u=>u?u.length+u.slice(-24):'';
+export const mark=u=>u?u.length+u.slice(-24):'';
 /** sends what changed since last time. page = {id,secret,card,photo,mem:[ids]} and remembers what is already there, so a send that failed is tried again next time */
 export async function send(page,card,photo,mem){
  if(page.card!=card||page.photo!=mark(photo)){await call('put',{id:page.id,secret:page.secret,card,photo:page.photo==mark(photo)?null:photo?await lighter(photo):''});page.card=card;page.photo=mark(photo)}
