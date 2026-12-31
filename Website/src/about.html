@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>สูญเสียสัตว์เลี้ยง และอยากส่งน้องกลับดาว | ส่งน้องส่องดาว</title>
+<meta name="description" content="ส่งน้องส่องดาว คือที่เงียบๆ ให้คนที่สูญเสียสัตว์เลี้ยงได้บอกลาน้อง ส่งน้องกลับดาว และทำอนุสรณ์ออนไลน์ให้คนที่รักน้องแวะมาวางดอกไม้ ใช้ฟรี ไม่ต้องสมัคร">
+<link rel="canonical" href="https://songnong.vercel.app/about.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="th_TH">
+<meta property="og:site_name" content="ส่งน้องส่องดาว">
+<meta property="og:url" content="https://songnong.vercel.app/about.html">
+<meta property="og:title" content="สูญเสียสัตว์เลี้ยง และอยากส่งน้องกลับดาว">
+<meta property="og:description" content="ที่เงียบๆ ให้ได้บอกลาน้อง และเก็บเรื่องของน้องไว้เป็นอนุสรณ์ออนไลน์">
+<meta property="og:image" content="https://songnong.vercel.app/share.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b7bdf0">
+<link rel="icon" type="image/png" sizes="96x96" href="icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="icon.svg">
+<link rel="apple-touch-icon" href="icon_home.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@400;600&family=Playpen+Sans+Thai:wght@500;600&display=swap">
+<style>
+:root{--say:"Playpen Sans Thai","Noto Sans Thai",cursive;--read:"Noto Sans Thai Looped","Noto Sans Thai",sans-serif}
+*{box-sizing:border-box;margin:0}
+body{--ink:#43295a;--halo:#fff6f0;height:100dvh;overflow:hidden;color:var(--ink);font:17px/1.7 var(--read);background:linear-gradient(#9db8f0,#d3cff8 55%,#fbe3e6);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;transition:color .8s}
+body.night{--ink:#fff6ee;--halo:#2a1f60}
+#sky,#veil{position:fixed;inset:0;width:100%;height:100%}#sky{touch-action:none;opacity:0;transition:opacity .8s}.ready #sky{opacity:1}
+/* the words sit on a blur that fades into the picture: from below on a phone, from the left on a wide screen */
+#veil{pointer-events:none;-webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15);--m:linear-gradient(#0000 46%,#000 63%);-webkit-mask:var(--m);mask:var(--m);background:#fff4f29c;transition:background .8s}.night #veil{background:#2a1f6070}
+.wrap{position:relative;height:100dvh;display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);padding:max(12px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));pointer-events:none}.wrap :is(a,button,.read){pointer-events:auto}
+.logo{grid-area:1/1;height:56px;width:max-content;display:block;z-index:1}.logo img{height:100%;width:auto;display:block}.logo .w,.night .logo .p{display:none}.night .logo .w{display:block}
+.right{grid-area:1/1/3/2;display:flex;flex-direction:column;min-height:0}.room{flex:1;min-height:0}
+.count{text-align:center;font:600 19px/1.4 var(--say);text-shadow:0 0 14px var(--halo),0 0 4px var(--halo)}.count b{display:block;height:92px;font-weight:600;font-size:80px;line-height:92px}.ready .count b{color:#0000;text-shadow:none}
+.read{grid-area:3/1;height:206px;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;padding-left:26px;--m:linear-gradient(#0000,#000 7%,#000 92%,#0000);-webkit-mask:var(--m);mask:var(--m)}.read::-webkit-scrollbar{display:none}
+.read section{height:206px;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center}.js .read section{opacity:.3;transition:opacity .35s}.js .read .on{opacity:1}
+h1,h2{font:600 25px/1.4 var(--say);margin-bottom:6px;text-wrap:balance}p{text-wrap:pretty}.read a{color:inherit;font-weight:600}
+.dots{grid-area:3/1;align-self:center;justify-self:start;margin-left:-14px;display:grid}html:not(.js) .dots{display:none}.dots button{width:32px;height:32px;border:0;padding:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}.dots i{width:8px;height:8px;border-radius:9px;background:currentColor;opacity:.4;transition:.3s}.dots [aria-current=true] i{height:22px;opacity:1}
+.go{grid-area:4/1;margin-top:12px;display:block;padding:12px 28px 15px;border:3px solid #fff8e2;border-radius:36px;background:linear-gradient(#ffefbd,#ffd98c);box-shadow:0 6px 0 #e2a65c,0 14px 20px #4a325826;color:#4a3258;font:600 22px/1.4 var(--say);text-align:center;text-decoration:none;transition:transform .2s}.go:active{transform:translateY(5px);box-shadow:0 1px 0 #e2a65c}
+.pin{position:fixed;left:0;top:0;width:64px;height:76px;margin:-52px 0 0 -32px;border:0;background:none;cursor:pointer;border-radius:24px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(max-height:700px) and (max-width:899px){body{font-size:16px;line-height:1.6}.logo{height:46px}.read,.read section{height:178px}h1,h2{font-size:22px;margin-bottom:2px}.count{font-size:17px}.count b{height:68px;line-height:68px;font-size:58px}.go{font-size:20px;padding:9px 24px 12px}}
+@media(max-width:350px){h1,h2{font-size:20px}body{font-size:15px}}
+@media(min-width:900px){
+.wrap{grid-template:auto minmax(0,1fr) auto/minmax(0,46fr) minmax(0,54fr);padding:36px 4vw 44px 6vw;gap:0 2vw}.logo{height:clamp(84px,14vh,128px);margin-left:22px}
+.right{grid-area:1/2/4/3}.count{font-size:clamp(22px,1.9vw,30px)}.count b{height:clamp(104px,18vh,180px);line-height:clamp(104px,18vh,180px);font-size:clamp(90px,16vh,160px)}
+.read{grid-area:2/1;height:auto;max-width:660px;padding-left:46px;margin:6px 0;--m:linear-gradient(#0000,#000 14%,#000 86%,#0000)}.read section{height:52%;min-height:196px}.read::before,.read::after{content:"";display:block;height:24%}
+h1,h2{font-size:clamp(32px,2.9vw,48px);line-height:1.35;margin-bottom:10px}.read p{font-size:clamp(19px,1.45vw,23px);max-width:25em}.dots{grid-area:2/1;margin-left:0}
+.go{grid-area:3/1;justify-self:start;margin:6px 0 0 46px;padding:15px 52px 18px;border-radius:42px;font-size:clamp(23px,1.8vw,28px)}
+#veil{--m:linear-gradient(90deg,#000 36%,#0000 58%)}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas><div id="veil"></div>
+<div class="wrap">
+<a class="logo" href="./"><img class="p" src="logo.svg" width="995" height="1148" alt="ส่งน้องส่องดาว หน้าแรก"><img class="w" src="logo_white.svg" width="995" height="1148" alt="" aria-hidden="true"></a>
+<div class="right"><p class="count" id="count"><b></b>ดาวดวงแรกๆ กำลังส่องแสง</p><div class="room"></div></div>
+<main class="read" tabindex="0">
+<section class="on"><h1>สำหรับวันที่สูญเสียสัตว์เลี้ยง</h1><p>มาส่งน้องกลับดาวด้วยกันที่นี่ ค่อยๆ เลื่อนอ่านได้ หรือจะเริ่มเล่าเรื่องน้องเลยก็ได้</p></section>
+<section><h2>ที่เงียบๆ ให้ส่งน้องกลับดาว</h2><p>จะเพิ่งเสียน้องไปหรือนานแล้วก็มาได้ เล่าเรื่องน้องให้ฟัง แล้วส่งน้องกลับดาวเมื่อคุณพร้อม ส่วนที่เหลืออยากให้ได้เจอเอง</p></section>
+<section><h2>อนุสรณ์ออนไลน์ของน้อง</h2><p>เก็บรูปและความทรงจำไว้ด้วยกัน ถ้าอยากให้เพื่อนมาเยี่ยม ก็ส่งลิงก์ให้เขามาวางดอกไม้หรือจุดเทียนได้</p></section>
+<section><h2>คิดถึงขนาดนี้ ไม่แปลกเลย</h2><p>พอน้องไม่อยู่ บ้านก็เงียบไปหมด ค่อยๆ เสียใจได้ ถ้าคืนไหนหนักเกินไป โทร <a href="tel:1323">1323</a> มีคนรับฟังตลอด 24 ชั่วโมง</p></section>
+<section><h2>ฟรีเสมอ ไม่ต้องสมัคร</h2><p>ตอนนี้มีแต่น้องแมว ส่วนน้องหมากำลังเตรียมที่ให้อยู่ รูปและเรื่องของน้องอยู่ในเครื่องของคุณ จนกว่าจะเปิดให้คนมาเยี่ยม</p></section>
+</main>
+<div class="dots"><button aria-label="เริ่มต้น" aria-current="true"><i></i></button><button aria-label="ที่นี่คืออะไร"><i></i></button><button aria-label="อนุสรณ์"><i></i></button><button aria-label="วันที่คิดถึง"><i></i></button><button aria-label="อยากรู้ก่อน"><i></i></button></div>
+<a class="go" href="./">อยากเล่าเรื่องน้อง</a>
+</div>
+<script type="module" src="about.js"></script>
+</body>
+</html>
