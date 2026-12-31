@@ -1,9 +1,11 @@
 // The page about the site: words to scroll at the side, the memorial corner with the number of pets sent home above it, and a sky that follows the visitor's clock.
-// Without WebGL the words, the number and the button still work. ?n= tries a number, ?t=0..23 another hour, ?try shows buttons for both.
-const q=new URLSearchParams(location.search),$=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches,body=document.body;
+// Without WebGL the words, the number and the button still work. ?n= tries a number, ?t=0..23 another hour, ?try shows buttons for both; the live site ignores all three.
+const q=new URLSearchParams(/^(songnong|pet-planet-orcin)\.vercel\.app$/.test(location.hostname)?'':location.search),$=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches,body=document.body;
 /** how many pets have been sent to their star. Fewer than 10, or not known: words in place of a number */
 let sent=/^\d{1,6}$/.test(q.get('n')??'')?+q.get('n'):0,form=()=>{},seen=0,part=0,lay=()=>{};
 const count=n=>{sent=n;$('#count').innerHTML=n>=10?`น้องกลับดาวไปแล้ว<b>${n.toLocaleString('en')}</b>ดวง`:'<b></b>ดาวดวงแรกๆ กำลังส่องแสง';form()};count(sent);
+/* the real number, looked at again every minute while the page is in view */
+let asked=Promise.resolve();if(!q.has('n')&&!q.has('try')){const ask=()=>import('./online.js').then(n=>n.online?n.stars():0).then(n=>Number.isInteger(n)&&n!=sent&&count(n)).catch(()=>{});$('#count').style.visibility='hidden';asked=Promise.race([ask(),new Promise(f=>setTimeout(f,2500))]).then(()=>$('#count').style.visibility='');setInterval(()=>document.hidden||ask(),60000)}
 const clock=()=>{const d=new Date;return fixed??d.getHours()+d.getMinutes()/60};let fixed=q.get('t')?+q.get('t'):null;
 /* scrolling: only the words move, wherever the wheel is */
 const read=$('.read'),secs=all('.read section'),dots=all('.dots button'),goTo=i=>secs[Math.max(0,Math.min(secs.length-1,i))].scrollIntoView({block:'center',behavior:still?'auto':'smooth'});
@@ -52,5 +54,5 @@ try{const T=await import('three'),[{islands},{offerings}]=await Promise.all([imp
    E.set(still?0:Math.sin(time*.8+o.ph)*.22,still?0:Math.cos(time*.7+o.ph)*.3,Math.sin(o.ph)*.3+Math.sin(o.r)*.5);Q.setFromEuler(E);const z=o.s*(1+o.hot*.3+(still?0:Math.sin(time*1.7+o.ph*3)*.07));mesh.setMatrixAt(i,M.compose(v.set(o.x,o.y+(still?0:Math.sin(time*.9+o.ph)*.5),0),Q,Z.setScalar(z)));edge.setMatrixAt(i,M.compose(v.setZ(-30),Q,Z.setScalar(z+(z>.3?1:0))));mesh.setColorAt(i,c1.copy(own[i]).lerp(WHITE,Math.min(1,o.hot*.8)))});
   edge.material.color.copy(E0).lerp(E1,m);mesh.instanceMatrix.needsUpdate=edge.instanceMatrix.needsUpdate=mesh.instanceColor.needsUpdate=true;
   r.clear();r.render(s,cam);r.clearDepth();r.render(S2,flat)};
- await fonts;fit();addEventListener('resize',fit);r.setAnimationLoop(step);body.classList.add('ready');if(/^(localhost|127\.)/.test(location.hostname))window.C={r,step,count};
+ await Promise.all([fonts,asked]);fit();addEventListener('resize',fit);r.setAnimationLoop(step);body.classList.add('ready');if(/^(localhost|127\.)/.test(location.hostname))window.C={r,step,count};
 }catch(e){console.warn('picture',e);body.classList.toggle('night',false)}

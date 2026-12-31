@@ -22,4 +22,7 @@ export const close=p=>call('close',{id:p.id,secret:p.secret}),erase=p=>call('era
 export async function visit(id){const v=await call('visit',{id});if(!v)return null;const mem=(v.mem||[]).map(m=>({d:+m.d,...undated(String(m.t??'')),pic:'',show:true,has:!!m.pic}));
  return{card:String(v.card),photo:picture(v.photo),mem,pictures:Promise.all(mem.filter(m=>m.has).map(async m=>{m.pic=picture(await call('picture',{pet:id,id:m.d}).catch(()=>''))}))}}
 export const offerings=async(pet,visitor)=>(await call('offerings',{pet,visitor})).map(o=>({kind:String(o.kind),mine:o.mine?1:0,d:+o.d}));
+/** a pet has reached its star: counted once, by a random number and nothing else. Trial copies of the site do not count */
+export const counts=online&&(!!at||/^(songnong|pet-planet-orcin)\.vercel\.app$/.test(location.hostname));
+export const star=id=>call('star',{id}),stars=()=>call('stars',{});
 export const leave=(pet,visitor,kind)=>call('leave',{pet,visitor,kind});
